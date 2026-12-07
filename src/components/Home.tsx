@@ -1,6 +1,5 @@
 import { experience, featuredProjects, profile } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
-import { FanaticsWalkthrough } from './FanaticsWalkthrough';
 import { Link } from './Link';
 import { Picture, TextLink } from './primitives';
 
@@ -23,7 +22,6 @@ export function Home() {
         </p>
         <div className="portfolio-links">
           <a className="text-link" href="#selected-work">Selected work</a>
-          <a className="text-link" href="#fanatics-request">Follow the Fanatics request</a>
         </div>
       </header>
 
@@ -32,17 +30,8 @@ export function Home() {
           <div className="portfolio-feature-copy">
             <p className="portfolio-meta">Fanatics · Engineering internship, summer 2026</p>
             <h2 id="fanatics-heading">Product specs from Slack</h2>
-            <p>
-              I built five read-only endpoints for Product Builder, the app Fanatics uses to
-              configure trading cards for manufacturing. An assistant in Slack uses those
-              endpoints to answer questions about product specs.
-            </p>
-            <p>The API’s repository rejects writes at compile time.</p>
-            <dl className="portfolio-measurements">
-              <div><dt>Staging records</dt><dd>82,000+</dd></div>
-              <div><dt>Slowest query before tuning</dt><dd>37 ms</dd></div>
-            </dl>
-            <TextLink to="/experience">More about the internship</TextLink>
+            <p>I built Product Builder’s first API so teammates could look up trading-card specs from Slack.</p>
+            <TextLink to="/experience">See how the request works</TextLink>
           </div>
           {fanatics.photo && (
             <Picture
@@ -53,7 +42,6 @@ export function Home() {
               className="portfolio-feature-photo"
             />
           )}
-          <FanaticsWalkthrough />
         </section>
       )}
 

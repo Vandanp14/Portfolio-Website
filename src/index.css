@@ -423,29 +423,6 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   padding-block: 12px;
 }
 
-.portfolio-measurements {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  margin-block: 18px 4px;
-}
-
-.portfolio-measurements > div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.portfolio-measurements dt {
-  color: var(--text-2);
-  font-size: 0.8125rem;
-}
-
-.portfolio-measurements dd {
-  font-size: 1.375rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25;
-}
-
 .portfolio-section-head {
   display: flex;
   flex-wrap: wrap;
@@ -490,7 +467,6 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 
 /* The request is a sequence of native disclosures. */
 .request-walkthrough {
-  grid-column: 1 / -1;
   display: grid;
   scroll-margin-top: 80px;
   gap: clamp(20px, 4vw, 48px);

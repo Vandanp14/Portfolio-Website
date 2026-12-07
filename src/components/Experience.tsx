@@ -1,4 +1,5 @@
 import { experience } from '../content/portfolio';
+import { FanaticsWalkthrough } from './FanaticsWalkthrough';
 import { Meta, Picture, Wide } from './primitives';
 
 export function Experience() {
@@ -13,6 +14,11 @@ export function Experience() {
             {role.period} · {role.location}
           </Meta>
           <p className="mt-4 text-[var(--text-2)]">{role.summary}</p>
+          {role.company === 'Fanatics' && (
+            <Wide className="my-8">
+              <FanaticsWalkthrough />
+            </Wide>
+          )}
           {role.photo && (
             <Wide className="my-8">
               <figure>
