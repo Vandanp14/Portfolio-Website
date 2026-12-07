@@ -1,11 +1,11 @@
 import { experience, featuredProjects, profile } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
+import { FanaticsWalkthrough } from './FanaticsWalkthrough';
 import { Link } from './Link';
 import { Picture, TextLink } from './primitives';
 
 const selectedWork = ['oswego-dining', 'centro', 'evenly'];
 const fanatics = experience.find((role) => role.company === 'Fanatics');
-const requestPath = ['Slack', 'Internal router', 'Elixir on Bedrock AgentCore', 'Phoenix API'];
 
 export function Home() {
   usePageMeta({ title: `${profile.name} | ${profile.role}`, exactTitle: true, path: '/' });
@@ -23,7 +23,7 @@ export function Home() {
         </p>
         <div className="portfolio-links">
           <a className="text-link" href="#selected-work">Selected work</a>
-          <TextLink to="/resume">Résumé</TextLink>
+          <a className="text-link" href="#fanatics-request">Follow the Fanatics request</a>
         </div>
       </header>
 
@@ -53,12 +53,7 @@ export function Home() {
               className="portfolio-feature-photo"
             />
           )}
-          <figure className="portfolio-flow">
-            <figcaption className="portfolio-meta">How a request reaches Product Builder</figcaption>
-            <ol>
-              {requestPath.map((step) => <li key={step}><span>{step}</span></li>)}
-            </ol>
-          </figure>
+          <FanaticsWalkthrough />
         </section>
       )}
 

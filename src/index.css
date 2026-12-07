@@ -358,20 +358,6 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   height: auto;
 }
 
-.portfolio-flow {
-  border-top: 1px solid var(--line-strong);
-  padding-top: 14px;
-}
-
-.portfolio-flow ol {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 8px 18px;
-  margin-top: 10px;
-  list-style: none;
-  font-size: 0.9375rem;
-}
-
 .portfolio-work,
 .portfolio-contact {
   margin-block: clamp(56px, 9vw, 112px);
@@ -430,9 +416,6 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
-  .portfolio-flow {
-    grid-column: 1 / -1;
-  }
 }
 
 .case-decisions li {
@@ -505,75 +488,96 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 
 }
 
-.portfolio-flow li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* The request is a sequence of native disclosures. */
+.request-walkthrough {
+  grid-column: 1 / -1;
+  display: grid;
+  scroll-margin-top: 80px;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(20px, 4vw, 40px);
+  background: var(--surface);
+  border-top: 2px solid var(--request-line);
 }
 
-.portfolio-flow li::before {
+.request-walkthrough h3 {
+  font: 400 clamp(1.75rem, 4vw, 2.75rem) / 1.12 Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.request-walkthrough figure {
+  margin-top: 20px;
+}
+
+.request-walkthrough blockquote {
+  max-width: 20ch;
+  margin-top: 6px;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.45;
+}
+
+.request-walkthrough__steps li {
+  border-bottom: 1px solid var(--line);
+}
+
+.request-walkthrough__steps li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.request-walkthrough summary {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+  align-items: start;
+  gap: 10px;
+  padding-block: 10px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.request-walkthrough summary::-webkit-details-marker {
+  display: none;
+}
+
+.request-walkthrough summary::after {
   content: '';
   width: 7px;
   height: 7px;
-  flex: none;
-  border: 1px solid currentColor;
-  background: var(--bg);
+  justify-self: center;
+  margin-top: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.request-walkthrough details[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.request-walkthrough summary:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.request-walkthrough__number {
+  font-variant-numeric: tabular-nums;
   color: var(--request-line);
 }
 
+.request-walkthrough__description {
+  display: block;
+  color: var(--text-2);
+}
+
+.request-walkthrough details > p {
+  max-width: 58ch;
+  padding: 0 1rem 12px 2.125rem;
+  color: var(--text);
+}
+
 @media (min-width: 820px) {
-  .portfolio-flow li {
-    display: grid;
-    grid-template-columns: minmax(0, max-content) 1fr;
-    gap: 8px;
+  .request-walkthrough {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
-
-  .portfolio-flow li::before {
-    box-sizing: content-box;
-    margin-block: 1px;
-  }
-
-  .portfolio-flow li:not(:last-child)::after {
-    grid-column: 2;
-    grid-row: 1;
-    width: calc(100% + 18px);
-    height: 1px;
-    background: var(--request-line);
-    content: '';
-    transform-origin: left center;
-  }
-
-  .portfolio-flow li > span {
-    grid-column: 1 / -1;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (min-width: 820px) and (prefers-reduced-motion: no-preference) {
-    .portfolio-flow ol {
-      view-timeline-name: --request-path;
-      view-timeline-axis: block;
-    }
-
-    .portfolio-flow li:not(:last-child)::after {
-      animation: request-path-draw linear both;
-      animation-timeline: --request-path;
-      animation-range: entry 0% entry 34%;
-    }
-
-    .portfolio-flow li:nth-child(2)::after {
-      animation-range: entry 34% entry 67%;
-    }
-
-    .portfolio-flow li:nth-child(3)::after {
-      animation-range: entry 67% entry 100%;
-    }
-  }
-}
-
-@keyframes request-path-draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 .case-page {
