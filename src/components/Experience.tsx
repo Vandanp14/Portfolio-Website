@@ -1,4 +1,5 @@
 import { experience } from '../content/portfolio';
+import { FanaticsWalkthrough } from './FanaticsWalkthrough';
 import { Meta, Picture, Wide } from './primitives';
 
 export function Experience() {
@@ -6,8 +7,20 @@ export function Experience() {
     <ol>
       {experience.map((role, index) => (
         <li key={role.company} className={index === 0 ? '' : 'mt-12 border-t border-[var(--line)] pt-12'}>
+          <h2 className="t-section text-[var(--text)]">
+            {role.company}, {role.title}
+          </h2>
+          <Meta className="mt-1">
+            {role.period} · {role.location}
+          </Meta>
+          <p className="mt-4 text-[var(--text-2)]">{role.summary}</p>
+          {role.company === 'Fanatics' && (
+            <Wide className="my-8">
+              <FanaticsWalkthrough />
+            </Wide>
+          )}
           {role.photo && (
-            <Wide className="mb-8">
+            <Wide className="my-8">
               <figure>
                 <Picture
                   image={role.photo.src}
@@ -20,13 +33,6 @@ export function Experience() {
               </figure>
             </Wide>
           )}
-          <h2 className="t-section text-[var(--text)]">
-            {role.company}, {role.title}
-          </h2>
-          <Meta className="mt-1">
-            {role.period} · {role.location}
-          </Meta>
-          <p className="mt-4 text-[var(--text-2)]">{role.summary}</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-[var(--text-2)] marker:text-[var(--text-3)]">
             {role.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>

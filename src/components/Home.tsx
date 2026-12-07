@@ -12,8 +12,8 @@ export function Home() {
       <div className="mt-6 flex flex-col gap-4 text-[var(--text-2)]">
         <p>I&apos;m a software engineer finishing a computer science degree at SUNY Oswego. I graduate in December 2026.</p>
         <p>
-          At Fanatics, I built Product Builder&apos;s first API and an AI assistant that can read its data. Outside of
-          work I build tools I use myself, like{' '}
+          At Fanatics, I built <TextLink to="/experience">Product Builder&apos;s first API</TextLink> and an AI
+          assistant that can read its data. Outside of work I build tools I use myself, like{' '}
           <TextLink to="/work/oswego-dining">a dining hall menu ranked by protein</TextLink> and{' '}
           <TextLink to="/work/centro">a campus bus tracker</TextLink>.
         </p>
@@ -22,7 +22,7 @@ export function Home() {
       <section className="mt-16" aria-labelledby="home-projects">
         <SectionTitle id="home-projects">Recent projects</SectionTitle>
         <div className="mt-4">
-          <ProjectRows projects={featuredProjects.slice(0, 4)} />
+          <ProjectRows projects={featuredProjects.slice(0, 4)} compact />
         </div>
         <p className="mt-4">
           <TextLink to="/work">All projects</TextLink>

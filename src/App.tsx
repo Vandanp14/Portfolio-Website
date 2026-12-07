@@ -72,7 +72,7 @@ const projectsJsonLd = {
 function WorkPage() {
   useJsonLd('ld-projects', projectsJsonLd);
   return (
-    <SectionPage id="work">
+    <SectionPage id="work" wide>
       <Work />
     </SectionPage>
   );
@@ -135,7 +135,7 @@ export default function App() {
   return (
     <>
       <SkipLink href="#content" />
-      <Nav current={isHome(path) ? null : (pageForPath(path)?.id ?? null)} />
+      <Nav home={isHome(path)} current={isHome(path) ? null : (pageForPath(path)?.id ?? null)} />
       <main id="content" key={path} className="page-enter">
         <ErrorBoundary>
           <Page path={path} />
