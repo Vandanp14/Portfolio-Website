@@ -25,7 +25,7 @@ function RowBody({ title, year, text, stack, external }: { title: string; year: 
   );
 }
 
-/** Project rows with a thumbnail, used on /work and the home page. */
+/** Project index with screenshots from the case studies. */
 export function ProjectRows({ projects }: { projects: Project[] }) {
   return (
     <ul className="border-b border-[var(--line)]">
@@ -35,7 +35,7 @@ export function ProjectRows({ projects }: { projects: Project[] }) {
           <li key={project.id}>
             <Link
               to={`/work/${project.id}`}
-              className={`${row} grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-[minmax(0,1fr)_176px]`}
+              className={`${row} grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,38%)]`}
             >
               <span className="block min-w-0">
                 <RowBody title={project.title} year={project.year} text={project.tagline} stack={project.stack} />
@@ -43,7 +43,7 @@ export function ProjectRows({ projects }: { projects: Project[] }) {
               {cover && (
                 <Picture
                   image={cover.src}
-                  sizes="(min-width: 640px) 176px, 100vw"
+                  sizes="(min-width: 820px) 400px, (min-width: 640px) 35vw, 100vw"
                   alt=""
                   className="aspect-[16/10] w-full rounded-[6px] border border-[var(--line)] object-cover object-top"
                 />

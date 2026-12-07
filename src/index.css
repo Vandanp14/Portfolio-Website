@@ -53,7 +53,6 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
@@ -269,4 +268,155 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Homepage and case studies */
+.portfolio {
+  width: min(100%, 1184px);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.portfolio-intro {
+  padding-block: clamp(44px, 8vw, 100px) clamp(32px, 5vw, 60px);
+}
+
+.portfolio-intro h1,
+.portfolio h2,
+.portfolio-project h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.portfolio-intro h1 {
+  margin-block: 10px 18px;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+}
+
+.portfolio-lead {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.portfolio-meta {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 12px;
+}
+
+.portfolio-links a,
+.portfolio-feature a,
+.portfolio-work a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.portfolio h2 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+.portfolio-feature {
+  display: grid;
+  gap: clamp(24px, 4vw, 44px);
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  align-items: center;
+}
+
+.portfolio-feature h2 {
+  margin-block: 8px 18px;
+}
+
+.portfolio-feature-copy > p + p,
+.portfolio-project-copy > p + p {
+  margin-top: 12px;
+}
+
+.portfolio-feature-photo {
+  width: 100%;
+  height: auto;
+}
+
+.portfolio-flow {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 14px;
+}
+
+.portfolio-flow ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px 18px;
+  margin-top: 10px;
+  list-style: decimal inside;
+  font-size: 0.9375rem;
+}
+
+.portfolio-work,
+.portfolio-contact {
+  margin-block: clamp(56px, 9vw, 112px);
+  scroll-margin-top: 80px;
+}
+
+.portfolio-work > h2 {
+  margin-bottom: 24px;
+}
+
+.portfolio-project {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  padding-block: clamp(24px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-project h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.portfolio-project-copy p {
+  max-width: 48ch;
+  color: var(--text-2);
+}
+
+.portfolio-project figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.portfolio-project figcaption {
+  margin-top: 8px;
+}
+
+.portfolio-contact {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+
+@media (min-width: 820px) {
+  .portfolio-feature,
+  .portfolio-project {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .portfolio-flow {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-decisions li {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
 }

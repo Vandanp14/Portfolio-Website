@@ -1,51 +1,101 @@
 import { experience, featuredProjects, profile } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
-import { SectionTitle, Shell, TextLink } from './primitives';
-import { ProjectRows } from './Work';
+import { Picture, TextLink } from './primitives';
+
+const selectedWork = [
+  { id: 'oswego-dining', decision: 'The menu import can stop at its execution limit and pick up where it left off.' },
+  { id: 'centro', decision: 'Arrival predictions refresh more often than stop lists, so the app keeps live data fresh without refetching the route network.' },
+  { id: 'evenly', decision: 'Expenses are split in whole cents, so everyone’s share adds up to the bill.' },
+];
+const fanatics = experience.find((role) => role.company === 'Fanatics');
+const requestPath = ['Slack', 'Internal router', 'Elixir on Bedrock AgentCore', 'Phoenix API'];
 
 export function Home() {
   usePageMeta({ title: `${profile.name} | ${profile.role}`, exactTitle: true, path: '/' });
 
   return (
-    <Shell className="py-12 sm:py-16">
-      <h1 className="t-name text-[var(--text)]">{profile.name}</h1>
-      <div className="mt-6 flex flex-col gap-4 text-[var(--text-2)]">
-        <p>I&apos;m a software engineer finishing a computer science degree at SUNY Oswego. I graduate in December 2026.</p>
-        <p>
-          At Fanatics, I built Product Builder&apos;s first API and an AI assistant that can read its data. Outside of
-          work I build tools I use myself, like{' '}
-          <TextLink to="/work/oswego-dining">a dining hall menu ranked by protein</TextLink> and{' '}
-          <TextLink to="/work/centro">a campus bus tracker</TextLink>.
+    <div className="portfolio">
+      <header className="portfolio-intro">
+        <p className="portfolio-meta">{profile.role} · {profile.location}</p>
+        <h1>{profile.name}</h1>
+        <p className="portfolio-lead">
+          I built the first API for Fanatics’ Product Builder. At SUNY Oswego, I study computer science
+          and build tools for things I do every day, like checking the bus or finding lunch.
         </p>
-      </div>
-
-      <section className="mt-16" aria-labelledby="home-projects">
-        <SectionTitle id="home-projects">Recent projects</SectionTitle>
-        <div className="mt-4">
-          <ProjectRows projects={featuredProjects.slice(0, 4)} />
+        <div className="portfolio-links">
+          <a className="text-link" href="#selected-work">Selected work</a>
+          <TextLink to="/resume">Résumé</TextLink>
         </div>
-        <p className="mt-4">
-          <TextLink to="/work">All projects</TextLink>
-        </p>
+      </header>
+
+      {fanatics && (
+        <section className="portfolio-feature" aria-labelledby="fanatics-heading">
+          <div className="portfolio-feature-copy">
+            <p className="portfolio-meta">Fanatics · Engineering internship, summer 2026</p>
+            <h2 id="fanatics-heading">Product specs from Slack</h2>
+            <p>
+              I built five read-only endpoints for Product Builder, the app Fanatics uses to
+              configure trading cards for manufacturing. An assistant in Slack uses those
+              endpoints to answer questions about product specs.
+            </p>
+            <p>
+              The API’s repository rejects writes at compile time. In staging with more than
+              82,000 records, the slowest query took 37 ms before tuning.
+            </p>
+            <TextLink to="/experience">More about the internship</TextLink>
+          </div>
+          {fanatics.photo && (
+            <Picture
+              image={fanatics.photo.src}
+              sizes="(min-width: 960px) 560px, 100vw"
+              alt={fanatics.photo.alt}
+              eager
+              className="portfolio-feature-photo"
+            />
+          )}
+          <figure className="portfolio-flow">
+            <figcaption className="portfolio-meta">How a request reaches Product Builder</figcaption>
+            <ol>
+              {requestPath.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </figure>
+        </section>
+      )}
+
+      <section id="selected-work" className="portfolio-work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected projects</h2>
+        {selectedWork.map(({ id, decision }) => {
+          const project = featuredProjects.find((item) => item.id === id);
+          if (!project) return null;
+          const cover = project.shots.find((shot) => shot.kind === 'wide');
+          return (
+            <article key={project.id} className="portfolio-project">
+              <div className="portfolio-project-copy">
+                <h3>{project.title}</h3>
+                <p>{project.tagline}</p>
+                <p>{decision}</p>
+                <TextLink to={`/work/${project.id}`}>How I built {project.title}</TextLink>
+              </div>
+              {cover && (
+                <figure>
+                  <Picture image={cover.src} sizes="(min-width: 960px) 640px, 100vw" alt={cover.alt} />
+                  <figcaption className="portfolio-meta">{cover.caption}</figcaption>
+                </figure>
+              )}
+            </article>
+          );
+        })}
+        <TextLink to="/work">All projects</TextLink>
       </section>
 
-      <section className="mt-16" aria-labelledby="home-experience">
-        <SectionTitle id="home-experience">Experience</SectionTitle>
-        <ul className="mt-4 border-b border-[var(--line)]">
-          {experience.slice(0, 3).map((role) => (
-            <li key={role.company} className="border-t border-[var(--line)] py-4">
-              <p className="text-[var(--text)]">{role.company}</p>
-              <p className="flex flex-wrap justify-between gap-x-4 text-[var(--text-2)]">
-                <span>{role.title}</span>
-                <span className="t-meta tabular-nums">{role.period}</span>
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4">
-          <TextLink to="/experience">All experience</TextLink>
-        </p>
+      <section className="portfolio-contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Get in touch</h2>
+        <div className="portfolio-links">
+          <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+          <TextLink href={profile.github}>GitHub</TextLink>
+          <TextLink href={profile.linkedin}>LinkedIn</TextLink>
+        </div>
       </section>
-    </Shell>
+    </div>
   );
 }

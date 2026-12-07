@@ -65,16 +65,16 @@ export function ProjectDetail({ project }: { project: Project }) {
         </Wide>
       )}
 
-      <div className="mt-12">
-        <SectionTitle>How it works</SectionTitle>
-        <ul className="mt-4 list-disc space-y-3 pl-5 text-[var(--text-2)] marker:text-[var(--text-3)]">
+      <section className="mt-12" aria-labelledby="case-decisions">
+        <SectionTitle id="case-decisions">Engineering decisions</SectionTitle>
+        <ul className="case-decisions mt-4 text-[var(--text-2)]">
           {project.build.map((item) => (
             <li key={item} className="break-words">
               {item}
             </li>
           ))}
         </ul>
-      </div>
+      </section>
 
       {(moreWide.length > 0 || phones.length > 0) && (
         <div className="mt-12">
