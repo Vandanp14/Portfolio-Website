@@ -64,6 +64,7 @@ export type Project = {
   repoUrl?: string;
   /** Short caveat shown next to the links, e.g. why there is no live demo. */
   liveNote?: string;
+  feature?: { caption: string; decision: string };
   shots: ProjectShot[];
 };
 
@@ -107,6 +108,10 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['JavaScript', 'Google Apps Script', 'Google Sheets', 'Gemini API', 'Vercel', 'GitHub Actions'],
     liveUrl: 'https://oswego-dining.vercel.app',
+    feature: {
+      caption: "Items ranked by protein per calorie",
+      decision: "The menu importer saves its place and resumes after hitting Apps Script’s time limit.",
+    },
     shots: [
       { src: diningMenu, kind: 'wide', alt: 'Oswego Dining menu for a dining hall, grouped by station with calories and protein for each item', caption: 'Menu by station' },
       { src: diningPicks, kind: 'wide', alt: 'Oswego Dining list of today’s items ranked by protein per calorie, with grams of protein per 100 calories shown on each', caption: 'Items ranked by protein per calorie' },
@@ -131,6 +136,10 @@ export const featuredProjects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Google Apps Script', 'Google Sheets', 'Vitest', 'Playwright'],
     liveUrl: 'https://evenly-sage.vercel.app',
     liveNote: 'Sign-in is limited to people I approve. The screenshots use sample data.',
+    feature: {
+      caption: "A group’s balance and who owes whom",
+      decision: "Split a $10 bill three ways and the shares are $3.34, $3.33 and $3.33. The total stays exact.",
+    },
     shots: [
       { src: evenlyGroup, kind: 'wide', alt: 'Evenly group page for a Utah trip showing the balance owed to you and a Who owes whom list', caption: 'A group’s balance and who owes whom' },
       { src: evenlyInsights, kind: 'wide', alt: 'Evenly insights tab with a donut chart of group spending by category', caption: 'Spending by category' },
@@ -211,6 +220,10 @@ export const featuredProjects: Project[] = [
     ],
     stack: ['Python', 'Flask', 'React 18', 'Leaflet', 'pytest', 'Jest'],
     liveUrl: 'http://pi.cs.oswego.edu:5001/',
+    feature: {
+      caption: "Arrivals for a stop",
+      decision: "I cache bus arrival predictions for 12 seconds and stop lists for up to an hour.",
+    },
     shots: [
       { src: centroMap, kind: 'wide', alt: 'Centro Oswego Live map showing a bus route and the position of a bus', caption: 'Live map with route and bus position' },
       { src: centroArrivals, kind: 'wide', alt: 'Centro Oswego Live list of upcoming bus arrivals for a stop', caption: 'Arrivals for a stop' },

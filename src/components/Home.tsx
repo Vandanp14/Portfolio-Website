@@ -3,23 +3,7 @@ import { usePageMeta } from '../lib/seo';
 import { Link } from './Link';
 import { Picture, TextLink } from './primitives';
 
-const selectedWork = [
-  {
-    id: 'oswego-dining',
-    caption: 'Items ranked by protein per calorie',
-    decision: 'The menu importer saves its place, so it can pick up where it left off after hitting Apps Script’s time limit.',
-  },
-  {
-    id: 'centro',
-    caption: 'Arrivals for a stop',
-    decision: 'I cache arrival predictions for 12 seconds and stop lists for up to an hour. The bus moves constantly. The stops don’t.',
-  },
-  {
-    id: 'evenly',
-    caption: "A group’s balance and who owes whom",
-    decision: 'After a trip to Utah, I built a way to split the bill down to the cent. If three people share a $10 charge, one pays $3.34 and two pay $3.33.',
-  },
-];
+const selectedWork = ['oswego-dining', 'centro', 'evenly'];
 const fanatics = experience.find((role) => role.company === 'Fanatics');
 const requestPath = ['Slack', 'Internal router', 'Elixir on Bedrock AgentCore', 'Phoenix API'];
 
@@ -84,17 +68,17 @@ export function Home() {
           <TextLink to="/work">All projects</TextLink>
         </div>
         <div className="portfolio-projects">
-          {selectedWork.map(({ id, caption, decision }, index) => {
+          {selectedWork.map((id, index) => {
             const project = featuredProjects.find((item) => item.id === id);
             if (!project) return null;
-            const cover = project.shots.find((shot) => shot.caption === caption)
+            const cover = project.shots.find((shot) => shot.caption === project.feature?.caption)
               ?? project.shots.find((shot) => shot.kind === 'wide');
             return (
               <article key={project.id} className="portfolio-project">
                 <div className="portfolio-project-copy">
                   <h3><Link to={`/work/${project.id}`} className="text-link">{project.title}</Link></h3>
                   <p>{project.tagline}</p>
-                  <p>{decision}</p>
+                  {project.feature && <p>{project.feature.decision}</p>}
                 </div>
                 {cover && (
                   <figure>

@@ -72,7 +72,7 @@ const projectsJsonLd = {
 function WorkPage() {
   useJsonLd('ld-projects', projectsJsonLd);
   return (
-    <SectionPage id="work">
+    <SectionPage id="work" wide>
       <Work />
     </SectionPage>
   );
