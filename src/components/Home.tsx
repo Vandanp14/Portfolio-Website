@@ -1,92 +1,51 @@
 import { experience, featuredProjects, profile } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
-import { Link } from './Link';
-import { Picture, TextLink } from './primitives';
-
-const selectedWork = ['oswego-dining', 'centro', 'evenly'];
-const fanatics = experience.find((role) => role.company === 'Fanatics');
+import { SectionTitle, Shell, TextLink } from './primitives';
+import { ProjectRows } from './Work';
 
 export function Home() {
   usePageMeta({ title: `${profile.name} | ${profile.role}`, exactTitle: true, path: '/' });
 
   return (
-    <div className="portfolio">
-      <header className="portfolio-intro">
-        <div>
-          <h1>{profile.name}</h1>
-          <p className="portfolio-role">{profile.role} in {profile.location}</p>
-        </div>
-        <p className="portfolio-lead">
-          I built the first API for Fanatics’ Product Builder. In Oswego, I built tools to check
-          today’s dining hall menu and catch the next bus.
+    <Shell className="py-12 sm:py-16">
+      <h1 className="t-name text-[var(--text)]">{profile.name}</h1>
+      <div className="mt-6 flex flex-col gap-4 text-[var(--text-2)]">
+        <p>I&apos;m a software engineer finishing a computer science degree at SUNY Oswego. I graduate in December 2026.</p>
+        <p>
+          At Fanatics, I built <TextLink to="/experience">Product Builder&apos;s first API</TextLink> and an AI
+          assistant that can read its data. Outside of work I build tools I use myself, like{' '}
+          <TextLink to="/work/oswego-dining">a dining hall menu ranked by protein</TextLink> and{' '}
+          <TextLink to="/work/centro">a campus bus tracker</TextLink>.
         </p>
-        <div className="portfolio-links">
-          <a className="text-link" href="#selected-work">Selected work</a>
+      </div>
+
+      <section className="mt-16" aria-labelledby="home-projects">
+        <SectionTitle id="home-projects">Recent projects</SectionTitle>
+        <div className="mt-4">
+          <ProjectRows projects={featuredProjects.slice(0, 4)} compact />
         </div>
-      </header>
-
-      {fanatics && (
-        <section className="portfolio-feature" aria-labelledby="fanatics-heading">
-          <div className="portfolio-feature-copy">
-            <p className="portfolio-meta">Fanatics · Engineering internship, summer 2026</p>
-            <h2 id="fanatics-heading">Product specs from Slack</h2>
-            <p>I built Product Builder’s first API so teammates could look up trading-card specs from Slack.</p>
-            <TextLink to="/experience">See how the request works</TextLink>
-          </div>
-          {fanatics.photo && (
-            <Picture
-              image={fanatics.photo.src}
-              sizes="(min-width: 960px) 560px, 100vw"
-              alt={fanatics.photo.alt}
-              eager
-              className="portfolio-feature-photo"
-            />
-          )}
-        </section>
-      )}
-
-      <section id="selected-work" className="portfolio-work" aria-labelledby="work-heading">
-        <div className="portfolio-section-head">
-          <h2 id="work-heading">Selected projects</h2>
+        <p className="mt-4">
           <TextLink to="/work">All projects</TextLink>
-        </div>
-        <div className="portfolio-projects">
-          {selectedWork.map((id, index) => {
-            const project = featuredProjects.find((item) => item.id === id);
-            if (!project) return null;
-            const cover = project.shots.find((shot) => shot.caption === project.feature?.caption)
-              ?? project.shots.find((shot) => shot.kind === 'wide');
-            return (
-              <article key={project.id} className="portfolio-project">
-                <div className="portfolio-project-copy">
-                  <h3><Link to={`/work/${project.id}`} className="text-link">{project.title}</Link></h3>
-                  <p>{project.tagline}</p>
-                  {project.feature && <p>{project.feature.decision}</p>}
-                </div>
-                {cover && (
-                  <figure>
-                    <Picture
-                      image={cover.src}
-                      sizes={`(min-width: 1184px) ${index === 0 ? 660 : 510}px, (min-width: 820px) ${index === 0 ? 56 : 42}vw, 100vw`}
-                      alt={cover.alt}
-                    />
-                    <figcaption className="portfolio-meta">{cover.caption}</figcaption>
-                  </figure>
-                )}
-              </article>
-            );
-          })}
-        </div>
+        </p>
       </section>
 
-      <section className="portfolio-contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Get in touch</h2>
-        <div className="portfolio-links">
-          <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
-          <TextLink href={profile.github}>GitHub</TextLink>
-          <TextLink href={profile.linkedin}>LinkedIn</TextLink>
-        </div>
+      <section className="mt-16" aria-labelledby="home-experience">
+        <SectionTitle id="home-experience">Experience</SectionTitle>
+        <ul className="mt-4 border-b border-[var(--line)]">
+          {experience.slice(0, 3).map((role) => (
+            <li key={role.company} className="border-t border-[var(--line)] py-4">
+              <p className="text-[var(--text)]">{role.company}</p>
+              <p className="flex flex-wrap justify-between gap-x-4 text-[var(--text-2)]">
+                <span>{role.title}</span>
+                <span className="t-meta tabular-nums">{role.period}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4">
+          <TextLink to="/experience">All experience</TextLink>
+        </p>
       </section>
-    </div>
+    </Shell>
   );
 }

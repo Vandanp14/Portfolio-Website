@@ -13,7 +13,7 @@ const textButton =
  * Phones: name, theme toggle and a Menu button that opens a full-screen
  * native <dialog> (focus trap, Esc and inert background come with showModal).
  */
-export function Nav({ current }: { current: PageId | null }) {
+export function Nav({ current, home = false }: { current: PageId | null; home?: boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -56,7 +56,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   return (
     <header>
-      <Shell className="site-header-inner flex items-center justify-between gap-x-6">
+      <Shell className={`flex items-center justify-between gap-x-6${home ? '' : ' site-header-inner'}`}>
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>
