@@ -56,7 +56,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   return (
     <header>
-      <Shell className="flex items-center justify-between gap-x-6">
+      <Shell className="site-header-inner flex items-center justify-between gap-x-6">
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>

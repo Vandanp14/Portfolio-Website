@@ -29,11 +29,13 @@ export function Home() {
   return (
     <div className="portfolio">
       <header className="portfolio-intro">
-        <p className="portfolio-meta">{profile.role} · {profile.location}</p>
-        <h1>{profile.name}</h1>
+        <div>
+          <h1>{profile.name}</h1>
+          <p className="portfolio-role">{profile.role} in {profile.location}</p>
+        </div>
         <p className="portfolio-lead">
-          I built the first API for Fanatics’ Product Builder. In Oswego, I’ve built two things
-          I wanted on my phone: today’s dining hall menu and the live bus arrivals.
+          I built the first API for Fanatics’ Product Builder. In Oswego, I built tools to check
+          today’s dining hall menu and catch the next bus.
         </p>
         <div className="portfolio-links">
           <a className="text-link" href="#selected-work">Selected work</a>

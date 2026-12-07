@@ -25,6 +25,9 @@
   --content: 680px;
   --wide: 960px;
   --section: 64px;
+  --portfolio-width: 1184px;
+  --portfolio-gutter: clamp(20px, 5vw, 64px);
+  --request-line: #286961;
   --r-sm: 2px;
   --r-lg: 6px;
 
@@ -41,6 +44,7 @@
   --surface: #1a1a18;
   --surface-2: #232321;
   --signal: #f0714f;
+  --request-line: #8acbc3;
 }
 
 /* ---------------------------------------------------------------------------
@@ -271,10 +275,12 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 }
 
 /* Homepage and case studies */
-.portfolio {
-  width: min(100%, 1184px);
+.portfolio,
+.site-header-inner {
+  width: min(100%, var(--portfolio-width));
+  max-width: var(--portfolio-width);
   margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 64px);
+  padding-inline: var(--portfolio-gutter);
 }
 
 .portfolio-intro {
@@ -291,12 +297,17 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 }
 
 .portfolio-intro h1 {
-  margin-block: 10px 18px;
-  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-size: clamp(3rem, 7.5vw, 6.25rem);
+}
+
+.portfolio-role {
+  margin-top: 10px;
+  color: var(--text-2);
 }
 
 .portfolio-lead {
-  max-width: 52ch;
+  max-width: 46ch;
+  margin-top: 20px;
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   line-height: 1.5;
 }
@@ -328,9 +339,8 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 .portfolio-feature {
   display: grid;
   gap: clamp(24px, 4vw, 44px);
-  padding: clamp(20px, 4vw, 48px);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  padding-block: clamp(24px, 5vw, 56px);
+  border-block: 1px solid var(--line-strong);
   align-items: center;
 }
 
@@ -401,6 +411,21 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 }
 
 @media (min-width: 820px) {
+  .portfolio-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 8px 40px;
+    align-items: end;
+  }
+
+  .portfolio-intro .portfolio-lead {
+    margin-top: 0;
+  }
+
+  .portfolio-intro .portfolio-links {
+    grid-column: 2;
+  }
+
   .portfolio-feature {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
@@ -492,7 +517,8 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   height: 7px;
   flex: none;
   border: 1px solid currentColor;
-  background: var(--surface);
+  background: var(--bg);
+  color: var(--request-line);
 }
 
 @media (min-width: 820px) {
@@ -512,7 +538,7 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
     grid-row: 1;
     width: calc(100% + 18px);
     height: 1px;
-    background: var(--line-strong);
+    background: var(--request-line);
     content: '';
     transform-origin: left center;
   }
