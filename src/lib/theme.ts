@@ -8,7 +8,7 @@ export type Theme = 'light' | 'dark';
 
 const KEY = 'theme';
 const EVENT = 'app:theme';
-const THEME_COLOR: Record<Theme, string> = { light: '#FCFCFA', dark: '#111110' };
+const THEME_COLOR: Record<Theme, string> = { light: '#F8FAFF', dark: '#111C2D' };
 
 export function getTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
