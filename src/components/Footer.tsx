@@ -1,19 +1,27 @@
 import { profile } from '../content/portfolio';
-import { Shell, TextLink } from './primitives';
+import { Link } from './Link';
+import { SiteShell, TextLink } from './primitives';
 
 export function Footer() {
   return (
-    <footer className="mt-16">
-      <Shell>
-        <div className="flex flex-col gap-2 border-t border-[var(--line)] py-6 text-[14px] sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[var(--text-2)]">{profile.name}</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 text-[var(--text-2)]">
+    <footer className="site-footer">
+      <SiteShell>
+        <div className="footer-main">
+          <div>
+            <h2>Let’s talk software.</h2>
+            <p>Have a project or an engineering role in mind?</p>
+          </div>
+          <Link to="/contact" className="action-link">Get in touch</Link>
+        </div>
+        <div className="footer-meta">
+          <p>{profile.name} <span>Software engineer in {profile.location}</span></p>
+          <p className="footer-links">
             <TextLink href={`mailto:${profile.email}`}>Email</TextLink>
             <TextLink href={profile.github}>GitHub</TextLink>
             <TextLink href={profile.linkedin}>LinkedIn</TextLink>
           </p>
         </div>
-      </Shell>
+      </SiteShell>
     </footer>
   );
 }

@@ -6,6 +6,11 @@ export function Shell({ children, className = '' }: { children: ReactNode; class
   return <div className={`mx-auto w-full max-w-[var(--content)] px-[var(--gutter)] ${className}`}>{children}</div>;
 }
 
+/** Shared outer frame; detailed pages keep the narrower Shell reading measure. */
+export function SiteShell({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`site-shell ${className}`}>{children}</div>;
+}
+
 /**
  * Breaks out of the reading column up to 960px, centred. Never wider than the
  * viewport minus the gutters, so it is safe at 320px.

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { pages, type PageId } from '../lib/routes';
 import { Link } from './Link';
-import { Shell } from './primitives';
+import { SiteShell } from './primitives';
 import { ThemeToggle } from './ThemeToggle';
 
 const nameClass = 'inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--text)]';
@@ -9,8 +9,8 @@ const textButton =
   'inline-flex min-h-[44px] items-center pl-3 text-[14px] text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text)]';
 
 /**
- * From `sm` up: name, page links and theme toggle on one line.
- * Phones: name, theme toggle and a Menu button that opens a full-screen
+ * Desktop: name, page links and theme toggle on one line.
+ * Narrow screens: name, theme toggle and a Menu button that opens a full-screen
  * native <dialog> (focus trap, Esc and inert background come with showModal).
  */
 export function Nav({ current }: { current: PageId | null }) {
@@ -42,7 +42,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   // Widening past the phone layout leaves no Menu button to close it with.
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 640px)');
+    const wide = window.matchMedia('(min-width: 1024px)');
     const onChange = () => wide.matches && setOpen(false);
     wide.addEventListener('change', onChange);
     return () => wide.removeEventListener('change', onChange);
@@ -55,12 +55,13 @@ export function Nav({ current }: { current: PageId | null }) {
   };
 
   return (
-    <header>
-      <Shell className="flex items-center justify-between gap-x-6">
+    <header className="site-header">
+      <SiteShell className="nav-frame flex items-center justify-between gap-x-6">
         <Link to="/" className={nameClass}>
+          <span className="name-mark" aria-hidden="true">vp</span>
           Vandan Patel
         </Link>
-        <nav aria-label="Pages" className="ml-auto hidden sm:block">
+        <nav aria-label="Pages" className="desktop-nav ml-auto hidden lg:block">
           <ul className="flex items-center gap-x-5">
             {pages.map((item) => {
               const active = current === item.id;
@@ -89,12 +90,12 @@ export function Nav({ current }: { current: PageId | null }) {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen(true)}
-            className={`${textButton} sm:hidden`}
+            className={`${textButton} lg:hidden`}
           >
             Menu
           </button>
         </div>
-      </Shell>
+      </SiteShell>
 
       <dialog
         id="site-menu"
@@ -107,7 +108,7 @@ export function Nav({ current }: { current: PageId | null }) {
         onClose={close}
         className="menu-dialog"
       >
-        <Shell className="flex items-center justify-between">
+        <SiteShell className="nav-frame flex items-center justify-between">
           <Link to="/" className={nameClass} onClick={go}>
             Vandan Patel
           </Link>
@@ -117,9 +118,9 @@ export function Nav({ current }: { current: PageId | null }) {
               Close
             </button>
           </div>
-        </Shell>
+        </SiteShell>
         <nav aria-label="Pages">
-          <Shell className="pt-8">
+          <SiteShell className="pt-8">
             <ul className="border-b border-[var(--line)]">
               {pages.map((item) => {
                 const active = current === item.id;
@@ -139,7 +140,7 @@ export function Nav({ current }: { current: PageId | null }) {
                 );
               })}
             </ul>
-          </Shell>
+          </SiteShell>
         </nav>
       </dialog>
     </header>
