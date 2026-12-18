@@ -2,55 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Figtree (SIL Open Font License, see /fonts/OFL.txt), self-hosted. */
+/* Public Sans (SIL Open Font License, see /fonts/OFL.txt), self-hosted variable font. */
 @font-face {
-  font-family: 'Figtree';
-  font-weight: 300 900;
+  font-family: 'Public Sans';
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  src: url('/fonts/figtree.woff2') format('woff2');
+  src: url('/fonts/public-sans.woff2') format('woff2');
 }
 
 /* ---------------------------------------------------------------------------
    Tokens
-   One neutral palette, light and dark. No accent colour. Components read
-   these variables and never hardcode a colour.
+   One neutral palette plus one accent (--mark), light and dark. Components
+   read these variables and never hardcode a colour.
 --------------------------------------------------------------------------- */
 
 :root {
   color-scheme: light;
-  --bg: #fbfbf9;
-  --text: #171716;
-  --text-2: #5d5d59;
-  --text-3: #6f6f6a;
-  --line: #e2e2dc;
-  --line-strong: #b4b4ad;
-  --surface: #f1f1ed;
-  --surface-2: #e8e8e2;
-  --signal: #b3261e;
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --text: #14161a;
+  --text-2: #50555d;
+  --line: #daddd8;
+  --mark: #f2e35a;
+  /* Solid marker-yellow for buttons; unlike --mark it does not dim in dark theme. */
+  --mark-solid: #f2e35a;
 
-  /* Geometry: 680px reading column inside a 20px gutter. */
+  /* Dark band (Fanatics numbers, contact): the same in both themes. */
+  --band: #14161a;
+  --band-text: #f3f4f1;
+  --band-2: #b4b8be;
+
+  /* Aliases so pages not yet rebuilt keep working. Task 6 removes them. */
+  --text-3: var(--text-2);
+  --line-strong: var(--text-2);
+  --surface-2: var(--line);
+  --signal: var(--text);
+
+  /* Geometry: 760px reading column inside a 20px gutter. */
   --gutter: 20px;
-  --content: 680px;
-  --wide: 1040px;
+  --content: 760px;
+  --wide: 1320px;
   --side: clamp(1.25rem, 4vw, 5rem);
   --section: 64px;
   --r-sm: 2px;
   --r-lg: 6px;
-
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #111110;
-  --text: #ededea;
-  --text-2: #a3a39e;
-  --text-3: #85857e;
-  --line: #2a2a28;
-  --line-strong: #4a4a46;
-  --surface: #1a1a18;
-  --surface-2: #232321;
-  --signal: #f0714f;
+  --bg: #0e1012;
+  --surface: #171a1d;
+  --text: #ecedea;
+  --text-2: #a9aeb5;
+  --line: #2a2e33;
+  /* The marker becomes an underlay and the text stays light. */
+  --mark: #6b6320;
 }
 
 /* ---------------------------------------------------------------------------
@@ -67,9 +74,9 @@ body {
   overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -90,29 +97,29 @@ body {
 }
 
 /* --- Type roles ------------------------------------------------------------
-   Figtree at native spacing. Name and page titles scale with the viewport;
-   section heading 20/560, meta 15.
+   Public Sans. Statement and section titles scale with the viewport at
+   weight 630; nothing is smaller than 16px.
 --------------------------------------------------------------------------- */
 
 .t-name {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 560;
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  font-weight: 630;
   line-height: 1;
 }
 .t-page {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  font-weight: 560;
-  line-height: 1.02;
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+  font-weight: 630;
+  line-height: 1;
 }
 .t-section {
-  font-size: 1.25rem;
-  font-weight: 560;
-  line-height: 1.3;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 630;
+  line-height: 1.05;
 }
 .t-meta {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
-  color: var(--text-3);
+  color: var(--text-2);
 }
 
 /* Inline text link: underlined in --line-strong, solid on hover. */
@@ -291,9 +298,49 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--surface);
 }
+.shot-phone { border-radius: 18px; }
+
+/* Marker: a yellow underlay that draws left to right behind a key fact. */
+.mk {
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 0;
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  transition: background-size 0.9s cubic-bezier(0.6, 0.05, 0.25, 1);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mk.on { background-size: 100% 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .mk { background-size: 100% 100%; }
+}
+
+/* Site header: plain at the top, frosted after 24px of scroll. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.site-header.scrolled {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom-color: var(--line);
+}
+
+/* Dark band, the same in both themes. */
+.band {
+  background: var(--band);
+  color: var(--band-text);
+}
+.band .band-2 { color: var(--band-2); }
 
 /* Opening ---------------------------------------------------------------- */
 

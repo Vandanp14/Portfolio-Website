@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
-import { pages, type PageId } from '../lib/routes';
-import { Link } from './Link';
-import { Shell } from './primitives';
-import { ThemeToggle } from './ThemeToggle';
+import { useEffect, useRef, useState } from "react";
+import { pages, type PageId } from "../lib/routes";
+import { Link } from "./Link";
+import { ButtonLink, Shell } from "./primitives";
+import { ThemeToggle } from "./ThemeToggle";
 
-const nameClass = 'inline-flex min-h-[44px] items-center text-[17px] font-[560] text-[var(--text)]';
+const nameClass =
+  "inline-flex min-h-[44px] items-center text-[18px] font-[630] text-[var(--text)]";
 const textButton =
-  'inline-flex min-h-[44px] items-center pl-3 text-[16px] text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text)]';
+  "inline-flex min-h-[44px] items-center px-2 text-[16px] text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text)]";
 
 /**
  * From `sm` up: name, page links and theme toggle on one line.
@@ -22,6 +23,15 @@ export function Nav({ current }: { current: PageId | null }) {
   // top. Put the reader back where they were, unless a menu link navigated.
   const scrollY = useRef(0);
   const navigating = useRef(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Header turns frosted with a hairline after 24px of scroll.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const el = dialog.current;
@@ -42,10 +52,10 @@ export function Nav({ current }: { current: PageId | null }) {
 
   // Widening past the phone layout leaves no Menu button to close it with.
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 640px)');
+    const wide = window.matchMedia("(min-width: 640px)");
     const onChange = () => wide.matches && setOpen(false);
-    wide.addEventListener('change', onChange);
-    return () => wide.removeEventListener('change', onChange);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
   }, []);
 
   const close = () => setOpen(false);
@@ -55,33 +65,38 @@ export function Nav({ current }: { current: PageId | null }) {
   };
 
   return (
-    <header>
-      <div className="flex items-center justify-between gap-x-6 px-[var(--side)] pt-2">
+    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
+      <div className="flex items-center justify-between gap-x-6 px-[var(--side)] py-2">
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>
         <nav aria-label="Pages" className="ml-auto hidden sm:block">
           <ul className="flex items-center gap-x-5">
-            {pages.map((item) => {
-              const active = current === item.id;
-              return (
-                <li key={item.id}>
-                  <Link
-                    to={item.path}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-[44px] items-center text-[16px] transition-colors duration-150 hover:text-[var(--text)] ${
-                      active ? 'text-[var(--text)]' : 'text-[var(--text-2)]'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+            {pages
+              .filter((item) => item.path !== "/resume")
+              .map((item) => {
+                const active = current === item.id;
+                return (
+                  <li key={item.id}>
+                    <Link
+                      to={item.path}
+                      aria-current={active ? "page" : undefined}
+                      className={`inline-flex min-h-[44px] items-center text-[16px] transition-colors duration-150 hover:text-[var(--text)] ${
+                        active ? "text-[var(--text)]" : "text-[var(--text-2)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
           </ul>
         </nav>
-        <div className="flex items-center">
-          <ThemeToggle />
+        <div className="flex items-center gap-x-2">
+          <ThemeToggle className="hidden sm:flex" />
+          <ButtonLink to="/resume" variant="primary">
+            Résumé
+          </ButtonLink>
           <button
             ref={menuButton}
             type="button"
@@ -113,7 +128,12 @@ export function Nav({ current }: { current: PageId | null }) {
           </Link>
           <div className="flex items-center">
             <ThemeToggle />
-            <button ref={closeButton} type="button" onClick={close} className={textButton}>
+            <button
+              ref={closeButton}
+              type="button"
+              onClick={close}
+              className={textButton}
+            >
               Close
             </button>
           </div>
@@ -128,9 +148,9 @@ export function Nav({ current }: { current: PageId | null }) {
                     <Link
                       to={item.path}
                       onClick={go}
-                      aria-current={active ? 'page' : undefined}
-                      className={`flex min-h-[56px] items-center border-t border-[var(--line)] text-[24px] font-medium tracking-[-0.02em] transition-colors duration-150 hover:text-[var(--text)] ${
-                        active ? 'text-[var(--text)]' : 'text-[var(--text-2)]'
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-[56px] items-center border-t border-[var(--line)] text-[28px] font-[630] transition-colors duration-150 hover:text-[var(--text)] ${
+                        active ? "text-[var(--text)]" : "text-[var(--text-2)]"
                       }`}
                     >
                       {item.label}
