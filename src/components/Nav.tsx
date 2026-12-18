@@ -52,7 +52,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   // Widening past the phone layout leaves no Menu button to close it with.
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 640px)");
+    const wide = window.matchMedia("(min-width: 821px)");
     const onChange = () => wide.matches && setOpen(false);
     wide.addEventListener("change", onChange);
     return () => wide.removeEventListener("change", onChange);
@@ -70,7 +70,7 @@ export function Nav({ current }: { current: PageId | null }) {
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>
-        <nav aria-label="Pages" className="ml-auto hidden sm:block">
+        <nav aria-label="Pages" className="ml-auto hidden min-[821px]:block">
           <ul className="flex items-center gap-x-5">
             {pages
               .filter((item) => item.path !== "/resume")
@@ -93,7 +93,7 @@ export function Nav({ current }: { current: PageId | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-x-2">
-          <ThemeToggle className="hidden sm:flex" />
+          <ThemeToggle className="hidden min-[821px]:flex" />
           <ButtonLink to="/resume" variant="primary">
             Résumé
           </ButtonLink>
@@ -104,7 +104,7 @@ export function Nav({ current }: { current: PageId | null }) {
             aria-expanded={open}
             aria-controls="site-menu"
             onClick={() => setOpen(true)}
-            className={`${textButton} sm:hidden`}
+            className={`${textButton} min-[821px]:hidden`}
           >
             Menu
           </button>

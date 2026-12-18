@@ -25,8 +25,6 @@
   --text-2: #50555d;
   --line: #daddd8;
   --mark: #f2e35a;
-  /* Solid marker-yellow for buttons; unlike --mark it does not dim in dark theme. */
-  --mark-solid: #f2e35a;
 
   /* Dark band (Fanatics numbers, contact): the same in both themes. */
   --band: #14161a;
@@ -337,10 +335,13 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 
 /* Dark band, the same in both themes. */
 .band {
+  /* Same in both themes: the marker stays yellow here, with dark text on it. */
+  --mark: #f2e35a;
   background: var(--band);
   color: var(--band-text);
 }
 .band .band-2 { color: var(--band-2); }
+.band .mk { color: var(--band); }
 
 /* Opening ---------------------------------------------------------------- */
 

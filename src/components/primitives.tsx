@@ -158,7 +158,7 @@ const variants = {
   secondary:
     "border-[var(--line)] bg-transparent text-[var(--text)] hover:border-[var(--text)]",
   // Marker-yellow, for the dark band.
-  mark: "border-[var(--mark-solid)] bg-[var(--mark-solid)] text-[var(--band)] hover:opacity-90",
+  mark: "border-[var(--mark)] bg-[var(--mark)] text-[var(--band)] hover:opacity-90",
 };
 
 type Variant = keyof typeof variants;
