@@ -341,7 +341,10 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   color: var(--band-text);
 }
 .band .band-2 { color: var(--band-2); }
-.band .mk { color: var(--band); }
+.band .mk.on { color: var(--band); }
+@media (prefers-reduced-motion: reduce) {
+  .band .mk { color: var(--band); }
+}
 
 /* Opening ---------------------------------------------------------------- */
 
@@ -741,4 +744,50 @@ html.vt .page-enter { animation: none; }
   padding: 14px 0;
   font-size: 16px;
   color: var(--text-2);
+}
+
+
+/* Fanatics numbers band --------------------------------------------------- */
+
+.fn { padding: clamp(56px, 9vw, 120px) 0; }
+.fn-in { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.fn-title { margin: 0 0 clamp(32px, 5vw, 64px); }
+.fn-title .t-section { color: var(--band-text); }
+.fn-num {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 630;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--mark);
+}
+.fn-stack { margin: 0; font-size: 17px; color: var(--band-2); }
+
+/* Phone and tablet: 2x2 grid of numbers. */
+.fn-pin { display: none; }
+.fn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
+.fn-grid .fn-num { margin: 0; font-size: clamp(2.6rem, 11vw, 4.5rem); color: var(--mark); }
+.fn-grid p { margin: 12px 0 0; font-size: 17px; line-height: 1.4; color: var(--band-text); }
+.fn-grid + .fn-stack { margin-top: 40px; }
+
+@media (min-width: 1024px) {
+  .fn-grid, .fn-grid + .fn-stack { display: none; }
+  .fn-pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .fn-left { position: sticky; top: 15vh; }
+  .fn-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 6px; margin-bottom: 32px; }
+  .fn-slot { overflow: hidden; height: 1.15em; font-size: clamp(3rem, 7vw, 7rem); }
+  .fn-slot .fn-num { animation: fn-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; line-height: 1.15; }
+  .fn-step { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.6; transition: opacity 300ms ease; }
+  .fn-step.on { opacity: 1; }
+  .fn-step h3 { margin: 0 0 16px; font-size: 28px; line-height: 1.15; font-weight: 630; color: var(--band-text); }
+  .fn-step p { margin: 0; font-size: 19px; line-height: 1.5; color: var(--band-text); max-width: 34em; }
+  .fn-right .fn-stack { margin-top: 24px; }
+}
+@keyframes fn-in {
+  from { opacity: 0; transform: translateY(30%); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fn-slot .fn-num { animation: none; }
+  .fn-step { transition: none; }
 }

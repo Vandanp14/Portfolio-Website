@@ -569,3 +569,38 @@ export type SectionId = 'top' | (typeof navSections)[number]['id'];
 export function projectById(id: string): Project | undefined {
   return featuredProjects.find((project) => project.id === id);
 }
+
+/** The four Fanatics figures for the numbers band, each from a Fanatics highlight. */
+export const fanaticsNumbers: {
+  value: string;
+  countTo?: number;
+  suffix?: string;
+  title: string;
+  text: string;
+}[] = [
+  {
+    value: '36.5%',
+    countTo: 36.5,
+    suffix: '%',
+    title: 'One query matched three kinds of IDs',
+    text: 'I wrote a server-side SQL query that matches legacy ULIDs, newer UUIDs and roster entities. It recovered 36.5% of under-reported card data.',
+  },
+  {
+    value: '37 ms',
+    countTo: 37,
+    suffix: ' ms',
+    title: 'Fast before any tuning',
+    text: 'I tested on staging with 82,000+ records. The slowest query took 37 ms before any tuning.',
+  },
+  {
+    value: '3',
+    countTo: 3,
+    title: 'Shipped in 8 weeks',
+    text: 'I shipped 3 features to production in 8 weeks. My first PR merged within 2 weeks, and the work came to about 4,000 lines across two stacked PRs.',
+  },
+  {
+    value: '86/86',
+    title: 'Fail closed, tested hard',
+    text: 'I set up the API to fail closed, with feature flags, constant-time request verification, default-deny visibility and whitelisted JSON fields. All 86 tool tests passed across two full regression runs of about 2,900 tests.',
+  },
+];

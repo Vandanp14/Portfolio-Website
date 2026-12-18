@@ -18,6 +18,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { Opening as NewOpening } from './home/Opening';
 import { ResumeLines } from './home/ResumeLines';
 import { FanaticsPhoto } from './home/FanaticsPhoto';
+import { FanaticsNumbers } from './home/FanaticsNumbers';
 
 const coverOf = (project: Project) => project.shots.find((shot) => shot.kind === 'wide') ?? project.shots[0];
 
@@ -684,6 +685,7 @@ export function Home() {
       <NewOpening />
       <ResumeLines />
       <FanaticsPhoto />
+      <FanaticsNumbers />
       <div className="progress" aria-hidden="true" />
       <Opening selected={selected} onSelect={chooseInStrip} />
       <SectionJump />
