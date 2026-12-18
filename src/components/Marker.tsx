@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 const reduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -28,4 +28,14 @@ export function Marker({ children }: { children: ReactNode }) {
       {children}
     </span>
   );
+}
+
+/** Wraps each number, percentage and "ms" figure in a Marker. Digits inside words or versions (S3, v2.1) stay plain. */
+// eslint-disable-next-line react-refresh/only-export-components
+export function withMarkers(text: string) {
+  return text
+    .split(/((?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?(?: ?(?:%|ms))?)/g)
+    .map((part, i) =>
+      i % 2 === 1 ? <Marker key={i}>{part}</Marker> : <Fragment key={i}>{part}</Fragment>,
+    );
 }

@@ -31,6 +31,13 @@ export function PhoneBar({ path }: { path: string }) {
     if (bar.current) bar.current.inert = !shown;
   }, [shown, onResume]);
 
+  // The page only needs room under its content while the bar can show.
+  useEffect(() => {
+    if (onResume) return;
+    document.documentElement.classList.add('has-pbar');
+    return () => document.documentElement.classList.remove('has-pbar');
+  }, [onResume]);
+
   if (onResume) return null;
 
   return (

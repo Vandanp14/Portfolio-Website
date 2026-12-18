@@ -120,7 +120,11 @@ export function Contact({ bare = false }: { bare?: boolean }) {
       )}
 
       <div className={bare ? undefined : 'mt-12'}>
-        <SectionTitle>Or send a message</SectionTitle>
+        {bare ? (
+          <h3 className="t-section text-[var(--text)]">Or send a message</h3>
+        ) : (
+          <SectionTitle>Or send a message</SectionTitle>
+        )}
 
         {status === 'success' ? (
           <div className="mt-4" role="status" aria-live="polite">

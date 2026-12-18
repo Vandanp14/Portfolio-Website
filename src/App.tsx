@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { About } from './components/About';
-import { Contact } from './components/Contact';
+import { ContactBand } from './components/home/ContactBand';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
@@ -115,7 +115,7 @@ function Page({ path }: { path: string }) {
     case '/contact':
       return (
         <SectionPage id="contact">
-          <Contact />
+          <ContactBand />
         </SectionPage>
       );
     case '/resume':

@@ -1,23 +1,17 @@
-import { Fragment } from 'react';
 import { experience } from '../../content/portfolio';
-import { Marker } from '../Marker';
+import { withMarkers } from '../Marker';
 import { SectionTitle } from '../primitives';
 import { UnfoldLine } from '../UnfoldLine';
 
-/** Wraps each number, percentage and "ms" figure in a Marker. */
-function withMarkers(text: string) {
-  return text.split(/((?<![\w.])\d+(?:,\d{3})*(?:\.\d+)?(?: ?(?:%|ms))?)/g).map((part, i) =>
-    i % 2 === 1 ? <Marker key={i}>{part}</Marker> : <Fragment key={i}>{part}</Fragment>,
-  );
-}
-
 /** Every role as a line that unfolds in place. The newest one starts open. */
-export function ExperienceLines() {
+export function ExperienceLines({ heading = true }: { heading?: boolean }) {
   return (
-    <section className="home-sec" aria-labelledby="experience-title">
-      <div className="home-head">
-        <SectionTitle id="experience-title">Experience</SectionTitle>
-      </div>
+    <section className="home-sec" {...(heading ? { 'aria-labelledby': 'experience-title' } : { 'aria-label': 'Roles' })}>
+      {heading && (
+        <div className="home-head">
+          <SectionTitle id="experience-title">Experience</SectionTitle>
+        </div>
+      )}
       <div className="rl">
         {experience.map((role, index) => (
           <UnfoldLine

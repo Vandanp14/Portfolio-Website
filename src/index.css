@@ -30,19 +30,17 @@
   --band: #14161a;
   --band-text: #f3f4f1;
   --band-2: #b4b8be;
+  --band-surface: #1d2024;
+  --band-line: #3a3f45;
+  --band-error: #ffb3a7;
 
-  /* Aliases so pages not yet rebuilt keep working. Task 6 removes them. */
-  --text-3: var(--text-2);
-  --line-strong: var(--text-2);
-  --surface-2: var(--line);
-  --signal: var(--text);
+  /* Error text and invalid-field borders. */
+  --signal: #b3261e;
 
   /* Geometry: 760px reading column inside a 20px gutter. */
   --gutter: 20px;
   --content: 760px;
   --wide: 1320px;
-  --side: clamp(1.25rem, 4vw, 5rem);
-  --section: 64px;
   --r-sm: 2px;
   --r-lg: 6px;
 }
@@ -54,6 +52,7 @@
   --text: #ecedea;
   --text-2: #a9aeb5;
   --line: #2a2e33;
+  --signal: #f0714f;
   /* The marker becomes an underlay and the text stays light. */
   --mark: #6b6320;
 }
@@ -125,39 +124,43 @@ body {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--text-2);
   transition: text-decoration-color 150ms ease;
 }
 .text-link:hover { text-decoration-color: var(--text); }
 
-/* Hairline row (PageRows). */
+/* Hairline row (PageRows): a big link with an arrow that nudges on hover. */
+.page-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .page-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 52px;
+  min-height: 72px;
   border-top: 1px solid var(--line);
   color: var(--text);
-  transition: color 150ms ease;
+  font-size: 24px;
+  font-weight: 630;
+  line-height: 1.2;
 }
-.page-row:hover { color: var(--text-2); }
+.page-row-arrow { transition: transform 350ms var(--ease-out); }
+.page-row:hover .page-row-arrow, .page-row:focus-visible .page-row-arrow { transform: translateX(8px); }
 
 .field {
   display: block;
   width: 100%;
   margin-top: 4px;
   background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
+  border: 1px solid var(--text-2);
+  border-radius: 10px;
   color: var(--text);
-  padding: 10px 12px;
+  padding: 10px 14px;
   min-height: 44px;
   font: inherit;
   transition: border-color 150ms ease;
 }
-.field::placeholder { color: var(--text-3); }
-.field:hover { border-color: var(--text-3); }
+.field::placeholder { color: var(--text-2); }
+.field:hover { border-color: var(--text); }
 .field:focus { outline: none; border-color: var(--text); }
 .field:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .field[aria-invalid='true'] { border-color: var(--signal); }
@@ -166,7 +169,7 @@ body {
 
 .skeleton {
   border-radius: var(--r-sm);
-  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface) 50%, var(--surface-2) 100%);
+  background: linear-gradient(90deg, var(--line) 0%, var(--surface) 50%, var(--line) 100%);
   background-size: 200% 100%;
   animation: skeleton-sweep 1.6s ease-in-out infinite;
 }
@@ -209,7 +212,7 @@ body {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--text-2);
 }
 .post-body a:hover { text-decoration-color: var(--text); }
 .post-body ul,
@@ -217,9 +220,9 @@ body {
 .post-body ul { list-style: disc; }
 .post-body ol { list-style: decimal; }
 .post-body li + li { margin-top: 0.5em; }
-.post-body li::marker { color: var(--text-3); }
+.post-body li::marker { color: var(--text-2); }
 .post-body blockquote {
-  border-left: 2px solid var(--line-strong);
+  border-left: 2px solid var(--text-2);
   padding-left: 1em;
   color: var(--text-2);
 }
@@ -233,7 +236,7 @@ body {
 .post-body code {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.875em;
-  background: var(--surface-2);
+  background: var(--line);
   border-radius: var(--r-sm);
   padding: 0.1em 0.35em;
 }
@@ -331,22 +334,18 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   border-bottom-color: var(--line);
 }
 
-/* Dark band, the same in both themes. */
+/* Dark band, the same in both themes. The marker stays yellow here, with dark
+   text on it, and everything inside reads on the dark ground, form errors too. */
 .band {
-  /* Same in both themes: the marker stays yellow here, with dark text on it. */
   --mark: #f2e35a;
-  background: var(--band);
-  color: var(--band-text);
-}
-.band {
-  /* Everything inside reads on the dark ground, including the form and its errors. */
   --bg: var(--band);
-  --surface: #1d2024;
+  --surface: var(--band-surface);
   --text: var(--band-text);
   --text-2: var(--band-2);
-  --line: #3a3f45;
-  --line-strong: var(--band-2);
-  --signal: #ffb3a7;
+  --line: var(--band-line);
+  --signal: var(--band-error);
+  background: var(--band);
+  color: var(--band-text);
 }
 .band .band-2 { color: var(--band-2); }
 .band .mk.on { color: var(--band); }
@@ -606,7 +605,7 @@ html.vt .page-enter { animation: none; }
 .pstrip-track p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: var(--text-2); }
 @media (min-width: 821px) { .pstrip-track li { width: 300px; } }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pstrip-track { padding-inline-start: 160px; transform: translateX(calc(var(--p) * -160px)); }
+  .pstrip .pstrip-track { padding-inline-start: 160px; transform: translateX(calc(var(--p) * -160px)); }
 }
 
 /* --- Home: heading, experience, tool picker, smaller projects, about, contact ----- */
@@ -681,7 +680,7 @@ html.vt .page-enter { animation: none; }
 /* Phone action bar --------------------------------------------------------- */
 .pbar { display: none; }
 @media (max-width: 820px) {
-  body { padding-bottom: 88px; }
+  html.has-pbar body { padding-bottom: 88px; }
   .pbar {
     position: fixed;
     left: 50%;
@@ -715,3 +714,47 @@ html.vt .page-enter { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .tp-row, .tp-chip, .pbar { transition: none; }
 }
+
+/* --- Inner pages -------------------------------------------------------------- */
+.pg-head { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin-inline: auto; padding: clamp(32px, 6vw, 72px) 0 0; }
+.pg-w { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.pg-head + .home-sec, .pg-head + .fp, .pg-head + .cb { margin-top: clamp(32px, 5vw, 64px); }
+.ab-lede-top { margin-top: 0; }
+
+/* /work index: rows by name; the text slides in on hover. */
+.wi { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin: clamp(28px, 4vw, 48px) auto 0; }
+.wi ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.wi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wi-in { display: block; min-width: 0; transition: transform 350ms var(--ease-out); }
+.wi-row:hover .wi-in, .wi-row:focus-visible .wi-in { transform: translateX(18px); }
+.wi-title { display: block; font-size: 28px; font-weight: 630; line-height: 1.15; }
+.wi-tag { display: block; margin-top: 4px; font-size: 17px; line-height: 1.45; color: var(--text-2); }
+.wi-year { flex: none; font-size: 17px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) {
+  .wi-title { font-size: 24px; }
+}
+
+/* /work/:id */
+.pd { padding-bottom: 8px; }
+.pd-col { width: min(var(--content), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.pd-wide { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.pd-top { padding-top: clamp(32px, 6vw, 72px); }
+.pd-back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 12px; font-size: 17px; color: var(--text-2); }
+.pd-meta { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--text-2); overflow-wrap: anywhere; }
+.pd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 12px; margin-top: 24px; }
+.pd-note { font-size: 16px; line-height: 1.5; color: var(--text-2); }
+.pd-hero { margin-top: clamp(32px, 5vw, 56px); }
+.pd figure figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.pd-summary { margin-top: clamp(32px, 5vw, 56px); font-size: 22px; line-height: 1.5; }
+.pd-sec { margin-top: clamp(48px, 7vw, 96px); }
+.pd-build { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.pd-build li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+.pd-plates { display: grid; gap: clamp(32px, 5vw, 56px); }
+.pd .pstrip-scroll { margin-top: 0; }

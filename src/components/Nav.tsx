@@ -66,7 +66,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
-      <div className="flex items-center justify-between gap-x-6 px-[var(--side)] py-2">
+      <div className="mx-auto flex w-[min(var(--wide),calc(100%-2*var(--gutter)))] items-center justify-between gap-x-6 py-2">
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>

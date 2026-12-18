@@ -3,12 +3,12 @@ import { Marker } from '../Marker';
 import { SectionTitle } from '../primitives';
 
 /** One paragraph on school, then leadership and recognition as rows. */
-export function AboutBlock() {
+export function AboutBlock({ heading = true }: { heading?: boolean }) {
   return (
-    <section className="home-sec" aria-labelledby="about-title">
+    <section className="home-sec" {...(heading ? { 'aria-labelledby': 'about-title' } : { 'aria-label': 'About me' })}>
       <div className="home-head">
-        <SectionTitle id="about-title">About me</SectionTitle>
-        <p className="ab-lede">
+        {heading && <SectionTitle id="about-title">About me</SectionTitle>}
+        <p className={heading ? 'ab-lede' : 'ab-lede ab-lede-top'}>
           I&rsquo;m finishing a {education.degree.replace('B.S. ', 'B.S. in ')} at SUNY Oswego, graduating in <Marker>May 2027</Marker>.
         </p>
       </div>
