@@ -13,12 +13,15 @@ import { flip, reducedMotion } from '../lib/flip';
 import { pages } from '../lib/routes';
 import { usePageMeta } from '../lib/seo';
 import { Link } from './Link';
-import { Picture, TextLink } from './primitives';
+import { Picture, SectionTitle, TextLink, Wide } from './primitives';
 import { ThemeToggle } from './ThemeToggle';
 import { Opening as NewOpening } from './home/Opening';
 import { ResumeLines } from './home/ResumeLines';
 import { FanaticsPhoto } from './home/FanaticsPhoto';
 import { FanaticsNumbers } from './home/FanaticsNumbers';
+import { WorkPlates } from './home/WorkPlates';
+import { SplitDemo } from './home/SplitDemo';
+import { PhoneStrip } from './home/PhoneStrip';
 
 const coverOf = (project: Project) => project.shots.find((shot) => shot.kind === 'wide') ?? project.shots[0];
 
@@ -686,6 +689,14 @@ export function Home() {
       <ResumeLines />
       <FanaticsPhoto />
       <FanaticsNumbers />
+      <section className="plates-section" aria-labelledby="plates-title">
+        <Wide>
+          <SectionTitle id="plates-title">Work</SectionTitle>
+          <WorkPlates projects={featuredProjects} />
+        </Wide>
+      </section>
+      <SplitDemo />
+      <PhoneStrip />
       <div className="progress" aria-hidden="true" />
       <Opening selected={selected} onSelect={chooseInStrip} />
       <SectionJump />
