@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { About } from './components/About';
-import { Contact } from './components/Contact';
+import { ContactBand } from './components/home/ContactBand';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { Home } from './components/Home';
 import { Nav } from './components/Nav';
 import { NotFound } from './components/NotFound';
+import { PhoneBar } from './components/PhoneBar';
 import { ProjectDetail } from './components/ProjectDetail';
 import { SectionPage } from './components/SectionPage';
 import { Work } from './components/Work';
@@ -114,7 +115,7 @@ function Page({ path }: { path: string }) {
     case '/contact':
       return (
         <SectionPage id="contact">
-          <Contact />
+          <ContactBand />
         </SectionPage>
       );
     case '/resume':
@@ -135,14 +136,14 @@ export default function App() {
   return (
     <>
       <SkipLink href="#content" />
-      {/* The home page's opening carries its own page links. */}
-      {!isHome(path) && <Nav current={pageForPath(path)?.id ?? null} />}
+      <Nav current={pageForPath(path)?.id ?? null} />
       <main id="content" key={path} className="page-enter">
         <ErrorBoundary>
           <Page path={path} />
         </ErrorBoundary>
       </main>
       <Footer />
+      <PhoneBar path={path} />
     </>
   );
 }

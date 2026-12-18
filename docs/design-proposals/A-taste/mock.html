@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design A mock · Vandan Patel</title>
+<link rel="stylesheet" href="font.css">
+<style>
+:root{
+  --bg:#F6F7F5; --text:#14161A; --text-2:#5B6068; --line:#DADDD8; --mark:#F2E35A;
+  --wide:1320px; --content:760px;
+  --ease:cubic-bezier(.2,.9,.25,1.08);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 18px/1.55 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.t{font-weight:630;letter-spacing:-.01em;line-height:1.02}
+.muted{color:var(--text-2)}
+section{padding:clamp(72px,11vw,160px) 0 0}
+h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:630;letter-spacing:-.01em;line-height:1.05;margin-bottom:28px;max-width:18ch}
+.shot{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+
+/* marker */
+.mk{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:0% 100%;background-position:0 0;padding:0 .12em;margin:0 -.12em;transition:background-size .9s cubic-bezier(.6,.05,.25,1);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk.on{background-size:100% 100%}
+
+/* buttons */
+.ts-button{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.25em;border-radius:999px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;transition:transform .2s var(--ease)}
+.ts-button:hover{transform:translateY(-2px)}
+.ghost{display:inline-flex;padding:.8em .2em;text-decoration:underline;text-underline-offset:.25em;font-weight:500;font-size:17px}
+
+/* 1 opening */
+.menu{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px 0;font-weight:500;font-size:16px}
+.menu .l,.menu .r{display:flex;gap:28px}
+.menu .r{justify-content:flex-end}
+.menu a{text-decoration:none}
+.menu .brand{font-weight:630;font-size:17px}
+.open{padding-top:clamp(40px,5vw,72px)}
+.open h1{font-size:clamp(2.5rem,5.6vw,5.6rem);max-width:20ch;text-wrap:balance}
+.open .lede{font-size:clamp(1.15rem,1.7vw,1.45rem);max-width:36ch;margin:24px 0 28px;line-height:1.45}
+.open .acts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+
+/* resume lines */
+.lines{margin-top:clamp(48px,5vw,72px);border-top:1px solid var(--text)}
+.line{border-bottom:1px solid var(--line)}
+.line>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto 96px;gap:24px;align-items:center;padding:22px 0}
+.line>button:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.line .n{font-size:clamp(1.25rem,2vw,1.7rem);font-weight:630}
+.line .d{color:var(--text-2)}
+.line .y{color:var(--text-2);font-size:16px}
+.line .th{width:96px;height:60px;object-fit:cover;object-position:top left;border-radius:4px;border:1px solid var(--line);transition:opacity .3s}
+.line .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.line .body>div{overflow:hidden}
+.line[aria-expanded=true] .body{grid-template-rows:1fr}
+.line[aria-expanded=true] .th{opacity:0}
+.unf{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:8px 0 40px}
+.unf ul{padding-left:1.1em;display:grid;gap:10px;font-size:17px}
+
+/* 2 fanatics */
+.fan{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.fan img{border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:44px 32px;margin:28px 0 36px}
+.num b{display:block;font-size:clamp(3rem,5.6vw,5.4rem);font-weight:630;line-height:1;letter-spacing:-.02em}
+.num span{display:block;margin-top:10px;color:var(--text-2);font-size:16px;max-width:22ch}
+.stack{color:var(--text-2);font-size:16px}
+
+/* 3 index */
+.idx{border-top:1px solid var(--text)}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;transition:padding .35s var(--ease)}
+.idx a:hover{padding-left:18px}
+.idx .n{font-size:clamp(1.6rem,3vw,2.6rem);font-weight:630;letter-spacing:-.01em;line-height:1.05}
+.idx .d{color:var(--text-2)}
+.idx .y{color:var(--text-2);text-align:right;font-size:16px}
+.follow{position:fixed;left:0;top:0;width:360px;pointer-events:none;z-index:5;opacity:0;transition:opacity .25s;will-change:transform}
+.follow img{border-radius:6px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(20,22,26,.45)}
+
+/* 4 wide crop */
+.bleed{margin:0 calc(-1*clamp(20px,4vw,56px))}
+.bleed img{width:100%;border-radius:0;border-left:0;border-right:0}
+.cap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:28px}
+.cap h3{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:630;line-height:1.05}
+.cap p+p{margin-top:12px}
+
+/* 5 actual size */
+.actual{height:180vh;position:relative}
+.actual .pin{position:sticky;top:6vh;display:grid;justify-items:center}
+.actual .grow{width:40%;transform-origin:top center}
+.actual .note{margin-top:20px;max-width:60ch;text-align:center}
+.trio{display:grid;grid-template-columns:1fr 1fr 220px 220px;gap:20px;align-items:start;margin-top:40px}
+.trio figcaption,.ph figcaption{font-size:15px;color:var(--text-2);margin-top:10px}
+
+/* 6 split demo */
+.demo{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 24px;margin:12px 0 28px}
+.ctl label{display:grid;gap:6px;font-size:15px;color:var(--text-2)}
+.ctl input{font:inherit;font-size:28px;font-weight:630;width:7ch;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text)}
+.ppl{display:flex;gap:8px}
+.ppl button{font:inherit;font-weight:600;min-width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.ppl button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.shares{border-top:1px solid var(--text)}
+.shares div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:22px}
+.shares .bump{font-size:14px;color:var(--text-2);margin-left:10px}
+.shares .tot{font-weight:630}
+.shares div{transition:background .4s}
+.shares div.flash{background:rgba(242,227,90,.5)}
+
+/* 7 phones */
+.ph{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+.ph figure{flex:0 0 auto;width:min(300px,72vw);scroll-snap-align:start}
+.ph img{border-radius:18px;border:1px solid var(--line)}
+
+/* 8 experience */
+.exp .line>button{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 190px 24px}
+.chev{transition:transform .35s var(--ease);font-size:20px}
+.line[aria-expanded=true] .chev{transform:rotate(45deg)}
+
+/* 9 toolbox */
+.tools{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,80px)}
+.grp{margin-bottom:22px}
+.grp h3{font-size:15px;font-weight:600;color:var(--text-2);margin-bottom:8px}
+.grp button{font:inherit;font-size:17px;background:none;border:0;padding:2px 4px;margin:0 2px 4px 0;cursor:pointer;color:var(--text);border-radius:3px}
+.grp button[aria-pressed=true]{background:var(--mark)}
+.hits{border-top:1px solid var(--text)}
+.hits p{padding:14px 0;border-bottom:1px solid var(--line);transition:opacity .3s,color .3s}
+.hits p.off{opacity:.28}
+
+/* 10 small */
+.small{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--text)}
+.small div{padding:18px 0;border-bottom:1px solid var(--line)}
+.small b{font-weight:630}
+.small span{display:block;color:var(--text-2);font-size:16px;margin-top:4px}
+
+/* 11 about */
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(32px,5vw,80px)}
+.about p+p{margin-top:16px}
+
+/* 12 contact */
+.contact{padding-bottom:120px}
+.contact h2{font-size:clamp(3rem,8vw,7.5rem);max-width:12ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:820px;margin-top:40px}
+.form input,.form textarea{font:inherit;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.form textarea{grid-column:1/-1;min-height:140px}
+.form .ts-button{justify-self:start;border:0;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--text-2);font-size:15px;display:flex;justify-content:space-between}
+
+@media (max-width:820px){
+  body{font-size:17px}
+  .menu{grid-template-columns:1fr auto;}
+  .menu .l{display:none}
+  .menu .r a:not(:last-child){display:none}
+  .menu .brand{justify-self:start}
+  .line>button,.exp .line>button{grid-template-columns:1fr 72px;gap:4px 16px}
+  .line .d,.line .y{grid-column:1}
+  .line .th{grid-row:1/span 3;grid-column:2;width:72px;height:72px}
+  .exp .line>button{grid-template-columns:1fr 24px}
+  .chev{grid-row:1;grid-column:2}
+  .unf,.fan,.cap,.demo,.tools,.about,.small,.form{grid-template-columns:1fr}
+  .idx a{grid-template-columns:1fr}
+  .idx .y{text-align:left}
+  .trio{grid-template-columns:1fr 1fr}
+  .actual{height:auto}.actual .grow{width:100%!important;transform:none!important}
+  .follow{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto}
+  .mk{background-size:100% 100%}
+  .follow{display:none}
+  .actual{height:auto}.actual .grow{width:100%!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1 Opening -->
+<header class="menu">
+  <nav class="l"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+  <a class="brand" href="#" rel="home">Vandan Patel</a>
+  <nav class="r"><a href="#">Writing</a><a href="#">Résumé</a><a href="#contact" data-ts-keep>Contact</a></nav>
+</header>
+
+<div class="open">
+  <h1 class="t">Software engineer, graduating <span class="mk">May 2027</span></h1>
+  <p class="lede">I was a <span class="mk">software engineering intern at Fanatics</span> this summer. I'm looking for SWE internships and new grad roles.</p>
+  <div class="acts">
+    <a class="ts-button" href="#">Open my résumé</a>
+    <a class="ghost" href="#contact">Email me</a>
+    <a class="ghost" href="#">LinkedIn</a>
+  </div>
+
+  <div class="lines" data-acc>
+    <div class="line" aria-expanded="false">
+      <button aria-expanded="false"><span class="n">Fanatics</span><span class="d">Software Engineering Intern · New York</span><span class="y">Jun – Aug 2026</span><img class="th" src="../../../src/assets/fanatics-banner.jpg" alt=""></button>
+      <div class="body"><div><div class="unf">
+        <ul><li>Built Product Builder's first API: 5 read-only REST endpoints with generated OpenAPI 3.0 docs.</li><li>Built an AI assistant people use from Slack to ask about trading-card specs, on AWS Bedrock AgentCore.</li><li>A server-side SQL query recovered <span class="mk">36.5%</span> of under-reported card data.</li></ul>
+        <img class="shot" src="../../../src/assets/fanatics-banner.jpg" alt="Vandan at the Fanatics office in New York">
+      </div></div></div>
+    </div>
+    <div class="line" aria-expanded="false">
+      <button aria-expanded="false"><span class="n">MFP Coach</span><span class="d">Fitness data from Apple Watch, nutrition and workouts in one place</span><span class="y">2026</span><img class="th" src="../../../src/assets/projects/mfp-desktop.jpg" alt=""></button>
+      <div class="body"><div><div class="unf">
+        <ul><li>React and TypeScript on a FastAPI service with 44 routes and 20 tables.</li><li>Idempotent ingest: 24 metrics, SHA-256 dedupe, re-imports never double-count a day.</li><li>Readiness, adaptive TDEE and the weight forecast are plain code that runs before Gemini sees the data.</li></ul>
+        <img class="shot" src="../../../src/assets/projects/mfp-desktop.jpg" alt="MFP Coach desktop dashboard">
+      </div></div></div>
+    </div>
+    <div class="line" aria-expanded="false">
+      <button aria-expanded="false"><span class="n">Oswego Dining</span><span class="d">Today's dining hall menus, ranked by protein per calorie</span><span class="y">2026</span><img class="th" src="../../../src/assets/projects/dining-menu.jpg" alt=""></button>
+      <div class="body"><div><div class="unf">
+        <ul><li>Scraping runs as a durable job queue with a lease lock and checkpoints inside Apps Script's limits.</li><li>Gemini plates are checked against real menu IDs; totals are recomputed from stored data.</li><li><span class="mk">187</span> node:test tests when I last counted.</li></ul>
+        <img class="shot" src="../../../src/assets/projects/dining-menu.jpg" alt="Oswego Dining menu by station">
+      </div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 Fanatics -->
+<section id="experience-proof">
+  <div class="fan">
+    <img src="../../../src/assets/fanatics-banner.jpg" alt="Vandan Patel at the Fanatics office in New York, beside the Fanatics logo wall">
+    <div>
+      <h2>What I shipped at Fanatics in 8 weeks</h2>
+      <p class="muted">Product Builder is the app Fanatics uses to configure trading-card products for manufacturing. I built its first API and an AI assistant that answers questions about its data.</p>
+      <div class="nums">
+        <div class="num"><b><span class="mk">36.5%</span></b><span>of under-reported card data recovered by one SQL query</span></div>
+        <div class="num"><b>37 ms</b><span>slowest query on 82,000+ staging records, before tuning</span></div>
+        <div class="num"><b>3</b><span>features shipped to production; first PR merged within 2 weeks</span></div>
+        <div class="num"><b>86/86</b><span>tool tests passing across two full regression runs</span></div>
+      </div>
+      <p class="stack">Elixir · Phoenix LiveView · PostgreSQL · RabbitMQ · AWS Bedrock · MCP</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Index -->
+<section id="work">
+  <h2>Projects, by name</h2>
+  <div class="idx">
+    <a href="#" data-img="mfp-desktop"><span class="n">MFP Coach</span><span class="d">Apple Watch, nutrition and workout data with a plan for the day</span><span class="y">2026</span></a>
+    <a href="#" data-img="dining-picks"><span class="n">Oswego Dining</span><span class="d">Dining hall menus ranked by protein per calorie</span><span class="y">2026</span></a>
+    <a href="#" data-img="evenly-group"><span class="n">Evenly</span><span class="d">Shared expenses for a Thanksgiving trip to Utah</span><span class="y">2026</span></a>
+    <a href="#" data-img="ledger-1"><span class="n">Transit Ledger</span><span class="d">Rent, commute and spending for a summer in New York</span><span class="y">2026</span></a>
+    <a href="#" data-img=""><span class="n">ATS Résumé Tailor</span><span class="d">Tailors my résumé without letting the model make anything up</span><span class="y">2026</span></a>
+    <a href="#" data-img="mint-hub"><span class="n">MINT Game Hub</span><span class="d">Five daily browser games about trading cards</span><span class="y">2026</span></a>
+    <a href="#" data-img="centro-map"><span class="n">Centro Oswego Live</span><span class="d">Live bus arrivals and a map for Oswego routes</span><span class="y">2025–26</span></a>
+    <a href="#" data-img=""><span class="n">HigherEdJobs Review</span><span class="d">Flags what each posting says about visa sponsorship</span><span class="y">2026</span></a>
+  </div>
+</section>
+
+<!-- 4 MFP wide -->
+<section>
+  <div class="bleed"><img class="shot" src="../../../src/assets/projects/mfp-desktop.jpg" alt="MFP Coach Today page on desktop"></div>
+  <div class="cap">
+    <h3>MFP Coach</h3>
+    <div><p>Apple Watch, MyFitnessPal and Strong exports flow through iOS Shortcuts into a pipeline I host myself.</p><p class="muted">The math is plain code. Gemini gets domain-scoped prompts, cached per day, so they run once a day instead of on every view.</p></div>
+  </div>
+</section>
+
+<!-- 5 Actual size -->
+<section>
+  <h2>Oswego Dining, at actual size</h2>
+  <div class="actual"><div class="pin">
+    <img class="shot grow" src="../../../src/assets/projects/dining-picks.jpg" alt="Oswego Dining items ranked by protein per calorie">
+    <p class="note muted">Today's items ranked by grams of protein per 100 calories, across all 3 dining halls.</p>
+  </div></div>
+  <div class="trio">
+    <figure><img class="shot" src="../../../src/assets/projects/dining-menu.jpg" alt=""><figcaption>Menu by station</figcaption></figure>
+    <figure><img class="shot" src="../../../src/assets/projects/dining-label.jpg" alt=""><figcaption>Nutrition label and allergens</figcaption></figure>
+    <figure><img class="shot" style="border-radius:14px" src="../../../src/assets/projects/dining-phone-menu.jpg" alt=""><figcaption>Menu on a phone</figcaption></figure>
+    <figure><img class="shot" style="border-radius:14px" src="../../../src/assets/projects/dining-phone-item.jpg" alt=""><figcaption>Item on a phone</figcaption></figure>
+  </div>
+</section>
+
+<!-- 6 Try the decision -->
+<section>
+  <div class="demo">
+    <div>
+      <h2>Try how Evenly splits a bill</h2>
+      <p class="muted">Money is stored as integer cents and split by largest remainder, so the shares always add back to the total. This is a small demo of that rule.</p>
+      <div class="ctl">
+        <label>Amount ($)<input id="amt" inputmode="decimal" value="100.00"></label>
+        <label>People<span class="ppl" id="ppl"><button aria-pressed="true">3</button><button aria-pressed="false">4</button><button aria-pressed="false">6</button><button aria-pressed="false">7</button></span></label>
+      </div>
+    </div>
+    <div class="shares" id="shares" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 7 Phones -->
+<section>
+  <h2>Phone screens, at the size they ship</h2>
+  <div class="ph">
+    <figure><img src="../../../src/assets/projects/ledger-1.jpg" alt=""><figcaption>Transit Ledger · net position</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/ledger-2.jpg" alt=""><figcaption>Transit Ledger · one-tap fares</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/evenly-phone.jpg" alt=""><figcaption>Evenly · adding an expense</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/mfp-2.jpg" alt=""><figcaption>MFP Coach · protein target</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/centro-phone.jpg" alt=""><figcaption>Centro · arrivals</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/ledger-4.jpg" alt=""><figcaption>Transit Ledger · logging</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 Experience -->
+<section id="experience" class="exp">
+  <h2>Experience</h2>
+  <div class="lines" data-acc style="margin-top:0">
+    <div class="line" aria-expanded="false"><button aria-expanded="false"><span class="n">Fanatics</span><span class="d">Software Engineering Intern</span><span class="y">Jun – Aug 2026</span><span class="chev">+</span></button><div class="body"><div><div class="unf"><ul><li>Product Builder's first API, OpenAPI 3.0 docs, MCP-discoverable.</li><li>Read-only repository so any write through the API fails at compile time.</li><li>AWS Signature V4 signing in plain Elixir instead of a large SDK.</li></ul></div></div></div></div>
+    <div class="line" aria-expanded="false"><button aria-expanded="false"><span class="n">SUNY Oswego Facilities Services</span><span class="d">Software Developer Intern</span><span class="y">Apr 2024 – Apr 2026</span><span class="chev">+</span></button><div class="body"><div><div class="unf"><ul><li>React and Tailwind dashboards with real-time operational KPIs.</li><li>Replaced a manual reporting process with an interactive dashboard.</li></ul></div></div></div></div>
+    <div class="line" aria-expanded="false"><button aria-expanded="false"><span class="n">SUNY Oswego Institutional Research</span><span class="d">Data Analyst Intern</span><span class="y">Aug – Dec 2025</span><span class="chev">+</span></button><div class="body"><div><div class="unf"><ul><li>SQL ETL workflows that cut manual reporting time by 40%.</li><li>Tableau dashboards on retention and course performance.</li></ul></div></div></div></div>
+    <div class="line" aria-expanded="false"><button aria-expanded="false"><span class="n">SUNY Oswego Major Projects Office</span><span class="d">Project Analyst</span><span class="y">Nov 2023 – Apr 2024</span><span class="chev">+</span></button><div class="body"><div><div class="unf"><ul><li>Jira Gantt tracking for 40+ deliverables across five teams.</li></ul></div></div></div></div>
+    <div class="line" aria-expanded="false"><button aria-expanded="false"><span class="n">SUNY Oswego Help Desk</span><span class="d">Help Desk Attendant</span><span class="y">Feb – May 2023</span><span class="chev">+</span></button><div class="body"><div><div class="unf"><ul><li>Resolved 100+ support issues and wrote troubleshooting guides.</li></ul></div></div></div></div>
+  </div>
+</section>
+
+<!-- 9 Toolbox -->
+<section>
+  <div class="tools">
+    <div>
+      <h2>Pick a tool, see where I used it</h2>
+      <div class="grp"><h3>Languages</h3><div id="tl"></div></div>
+    </div>
+    <div class="hits" id="hits"></div>
+  </div>
+</section>
+
+<!-- 10 Small -->
+<section>
+  <h2>Smaller things I built</h2>
+  <div class="small">
+    <div><b>RA Tools</b><span>Resident email and check-in logging with a hand-built MIME layer over the Gmail API</span></div>
+    <div><b>Multi-Threaded HTTP Server</b><span>From scratch in C++17 on POSIX sockets, four-thread worker pool</span></div>
+    <div><b>TA Grading Automation</b><span>Regex grading, HTML reports, emailed to each student</span></div>
+    <div><b>Pattern Matcher Compiler</b><span>Recursive-descent parser in Scala that compiles regex into an AST</span></div>
+    <div><b>Generative AI Collaboration Agent</b><span>LakerHacks, top 10 of 30 teams, built in 24 hours</span></div>
+    <div><b>Turing Machine Simulator</b><span>C, linked-list tape and a live view of the head</span></div>
+  </div>
+</section>
+
+<!-- 11 About -->
+<section id="about">
+  <div class="about">
+    <h2>About me</h2>
+    <div>
+      <p>I'm finishing a B.S. in Computer Science at SUNY Oswego in <span class="mk">May 2027</span>. I like backend work, data that has to add up exactly, and tools I use every day.</p>
+      <p class="muted">I've been a Resident Assistant since January 2024, mentoring 32 residents, and I was named Residence Life Staff Member of the Year in 2024.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Contact -->
+<section id="contact" class="contact">
+  <h2>Hiring for SWE interns or new grads? Get in touch.</h2>
+  <div class="acts" style="display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center"><a class="ts-button" href="#">Open my résumé</a><a class="ghost" href="#">patelvandan024@gmail.com</a><a class="ghost" href="#">LinkedIn</a><a class="ghost" href="#">GitHub</a></div>
+  <form class="form" onsubmit="return false"><input aria-label="Your name" placeholder="Your name"><input aria-label="Email" placeholder="Email"><textarea aria-label="Message" placeholder="Message"></textarea><button class="ts-button">Send</button></form>
+</section>
+</div>
+<div class="wrap"><footer><span>Vandan Patel · Oswego, New York</span><span>Light / Dark</span></footer></div>
+<div class="follow" id="follow"><img alt=""></div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// marker
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),150);io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
+document.querySelectorAll('.mk').forEach(m=>io.observe(m));
+// unfold
+document.querySelectorAll('.line>button').forEach(b=>b.addEventListener('click',()=>{
+  const l=b.parentElement, open=l.getAttribute('aria-expanded')!=='true';
+  const go=()=>{l.setAttribute('aria-expanded',open);b.setAttribute('aria-expanded',open);l.querySelectorAll('.body .mk').forEach(m=>setTimeout(()=>m.classList.add('on'),400))};
+  go();
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const l=document.activeElement.closest('.line');if(l){l.setAttribute('aria-expanded','false');l.firstElementChild.setAttribute('aria-expanded','false')}}});
+// follow preview
+const f=document.getElementById('follow'),fi=f.querySelector('img');let tx=0,ty=0,cx=0,cy=0;
+document.querySelectorAll('.idx a').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{const k=a.dataset.img;if(!k||reduce){f.style.opacity=0;return}fi.src='../../../src/assets/projects/'+k+'.jpg';f.style.opacity=1});
+  a.addEventListener('mouseleave',()=>f.style.opacity=0);
+});
+addEventListener('mousemove',e=>{tx=e.clientX+28;ty=e.clientY-120});
+(function loop(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;f.style.transform=`translate(${cx}px,${cy}px) rotate(${(tx-cx)*.02}deg)`;requestAnimationFrame(loop)})();
+// actual size
+const act=document.querySelector('.actual'),g=act.querySelector('.grow');
+addEventListener('scroll',()=>{if(reduce||innerWidth<=820)return;const r=act.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(r.height*.7)));g.style.width=(40+60*p)+'%'},{passive:true});
+// split
+const amt=document.getElementById('amt'),sh=document.getElementById('shares');let n=3;
+function split(){const c=Math.round(parseFloat(amt.value||0)*100);if(!(c>=0))return;const base=Math.floor(c/n),rem=c-base*n;let h='';for(let i=0;i<n;i++){const v=base+(i<rem?1:0);h+=`<div class="${i<rem?'flash':''}"><span>Person ${i+1}${i<rem?'<span class=bump>+1¢ remainder</span>':''}</span><span>$${(v/100).toFixed(2)}</span></div>`}h+=`<div class="tot"><span>Adds up to</span><span>$${(c/100).toFixed(2)}</span></div>`;sh.innerHTML=h;setTimeout(()=>sh.querySelectorAll('.flash').forEach(d=>d.classList.remove('flash')),600)}
+amt.addEventListener('input',split);
+document.querySelectorAll('#ppl button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ppl button').forEach(x=>x.setAttribute('aria-pressed',x===b));n=+b.textContent;split()}));split();
+// toolbox
+const uses={Python:['ATS Résumé Tailor','HigherEdJobs Review','Centro Oswego Live','Institutional Research'],TypeScript:['MFP Coach','Evenly','Transit Ledger','MINT Game Hub','HigherEdJobs Review'],Elixir:['Fanatics'],SQL:['Fanatics','Institutional Research','Transit Ledger'],'C++':['Multi-Threaded HTTP Server'],JavaScript:['Oswego Dining'],Scala:['Pattern Matcher Compiler'],C:['Turing Machine Simulator']};
+const all=['Fanatics','MFP Coach','Oswego Dining','Evenly','Transit Ledger','ATS Résumé Tailor','MINT Game Hub','Centro Oswego Live','HigherEdJobs Review','Institutional Research','Multi-Threaded HTTP Server','Pattern Matcher Compiler','Turing Machine Simulator'];
+const tl=document.getElementById('tl'),hits=document.getElementById('hits');
+hits.innerHTML=all.map(a=>`<p data-k="${a}">${a}</p>`).join('');
+Object.keys(uses).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{tl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick(k)};tl.append(b)});
+function pick(k){hits.querySelectorAll('p').forEach(p=>p.classList.toggle('off',!uses[k].includes(p.dataset.k)))}pick('Python');
+</script>
+</body>
+</html>

@@ -48,7 +48,8 @@ function validate(values: FormState): FieldErrors {
   return errors;
 }
 
-export function Contact() {
+/** `bare` drops the email and link lines, for the home band that already shows them. */
+export function Contact({ bare = false }: { bare?: boolean }) {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
@@ -104,18 +105,26 @@ export function Contact() {
 
   return (
     <div>
-      <p>
-        The best way to reach me is email.{' '}
-        <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
-      </p>
-      <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[var(--text-2)]">
-        <TextLink href={profile.github}>GitHub</TextLink>
-        <TextLink href={profile.linkedin}>LinkedIn</TextLink>
-        <TextLink to={RESUME_URL}>Résumé</TextLink>
-      </p>
+      {!bare && (
+        <>
+          <p>
+            The best way to reach me is email.{' '}
+            <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+          </p>
+          <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[var(--text-2)]">
+            <TextLink href={profile.github}>GitHub</TextLink>
+            <TextLink href={profile.linkedin}>LinkedIn</TextLink>
+            <TextLink to={RESUME_URL}>Résumé</TextLink>
+          </p>
+        </>
+      )}
 
-      <div className="mt-12">
-        <SectionTitle>Or send a message</SectionTitle>
+      <div className={bare ? undefined : 'mt-12'}>
+        {bare ? (
+          <h3 className="t-section text-[var(--text)]">Or send a message</h3>
+        ) : (
+          <SectionTitle>Or send a message</SectionTitle>
+        )}
 
         {status === 'success' ? (
           <div className="mt-4" role="status" aria-live="polite">
@@ -219,12 +228,12 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[14px] text-[var(--text-2)]">
+      <label htmlFor={id} className="block text-[16px] text-[var(--text-2)]">
         {label}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1 text-[14px] text-[var(--signal)]">
+        <p id={`${id}-error`} role="alert" className="mt-1 text-[16px] text-[var(--signal)]">
           {error}
         </p>
       )}

@@ -170,17 +170,17 @@ function Viewer({ file, pages }: { file: ResumeFile; pages: PDFPageProxy[] }) {
 
 
   const toolButton =
-    'inline-flex h-11 min-w-11 items-center justify-center px-2 text-[18px] leading-none text-[var(--text-2)] transition-colors duration-150 hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:pointer-events-none disabled:opacity-40';
+    'inline-flex h-11 min-w-11 items-center justify-center px-2 text-[18px] leading-none text-[var(--text-2)] transition-colors duration-150 rounded-full hover:bg-[var(--line)] hover:text-[var(--text)] disabled:pointer-events-none disabled:opacity-40';
 
   return (
     <div>
       <div
         role="toolbar"
         aria-label="Résumé viewer"
-        className="sticky top-2 z-20 flex flex-wrap items-center justify-between gap-2 border border-[var(--line)] bg-[var(--bg)] p-1"
+        className="sticky top-2 z-20 flex flex-wrap items-center justify-between gap-2 rounded-[28px] border border-[var(--line)] bg-[var(--bg)] p-1"
       >
         <div className="flex items-center">
-          <span className="hidden px-3 text-[14px] tabular-nums text-[var(--text-2)] sm:inline" aria-live="polite">
+          <span className="hidden px-3 text-[16px] tabular-nums text-[var(--text-2)] sm:inline" aria-live="polite">
             Page {current} of {pages.length}
           </span>
           <span className="mx-1 hidden h-6 w-px bg-[var(--line)] sm:block" aria-hidden="true" />
@@ -193,7 +193,7 @@ function Viewer({ file, pages }: { file: ResumeFile; pages: PDFPageProxy[] }) {
           >
             <span aria-hidden="true">−</span>
           </button>
-          <span className="w-12 text-center text-[14px] tabular-nums text-[var(--text)] sm:w-14" aria-live="polite">
+          <span className="w-12 text-center text-[16px] tabular-nums text-[var(--text)] sm:w-14" aria-live="polite">
             {Math.round(scale * 100)}%
           </span>
           <button
@@ -207,7 +207,7 @@ function Viewer({ file, pages }: { file: ResumeFile; pages: PDFPageProxy[] }) {
           </button>
           <button
             type="button"
-            className={`${toolButton} ml-1 px-3 text-[14px] ${zoom === 'fit' ? 'text-[var(--text)] underline decoration-1 underline-offset-4' : ''}`}
+            className={`${toolButton} ml-1 px-3 text-[16px] ${zoom === 'fit' ? 'text-[var(--text)] underline decoration-1 underline-offset-4' : ''}`}
             onClick={() => setZoom('fit')}
             aria-label="Fit to width"
             aria-pressed={zoom === 'fit'}
@@ -221,7 +221,7 @@ function Viewer({ file, pages }: { file: ResumeFile; pages: PDFPageProxy[] }) {
             href={pdfUrl(file.meta.version)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${toolButton} hidden gap-1.5 px-3 text-[14px] sm:inline-flex`}
+            className={`${toolButton} hidden gap-1.5 px-3 text-[16px] sm:inline-flex`}
             aria-label="Open PDF in a new tab"
           >
             Open <span aria-hidden="true">↗</span>
@@ -236,7 +236,7 @@ function Viewer({ file, pages }: { file: ResumeFile; pages: PDFPageProxy[] }) {
                 resume_version: file.meta.updatedAt,
               })
             }
-            className="inline-flex min-h-[44px] items-center justify-center border border-[var(--text)] bg-[var(--text)] px-5 text-[16px] text-[var(--bg)] transition-[background-color,color] duration-150 hover:bg-transparent hover:text-[var(--text)]"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--text)] bg-[var(--text)] px-6 text-[17px] font-[600] text-[var(--bg)] transition-[background-color,color] duration-150 hover:bg-transparent hover:text-[var(--text)]"
           >
             Download PDF
           </a>
@@ -362,8 +362,8 @@ function LoadingPaper({ step, progress }: { step: keyof typeof STEP_LABEL; progr
 
   return (
     <div aria-busy="true">
-      <div className="flex min-h-[54px] items-center justify-between gap-4 border border-[var(--line)] bg-[var(--bg)] px-4">
-        <span className="text-[14px] text-[var(--text-2)]" role="status">
+      <div className="flex min-h-[54px] items-center justify-between gap-4 rounded-full border border-[var(--line)] bg-[var(--bg)] px-5">
+        <span className="text-[16px] text-[var(--text-2)]" role="status">
           {label}
           {percent !== null ? ` · ${percent}%` : '…'}
         </span>
@@ -378,7 +378,7 @@ function LoadingPaper({ step, progress }: { step: keyof typeof STEP_LABEL; progr
       </div>
 
       <div
-        className="mx-auto mt-6 aspect-[8.5/11] w-full border border-[var(--line)] bg-[var(--surface)] p-[7%]"
+        className="mx-auto mt-6 aspect-[8.5/11] w-full border border-[var(--line)] bg-[var(--surface)] p-[7%] rounded-[6px]"
         aria-hidden="true"
       >
         <div className="skeleton h-[4%] w-[45%]" />

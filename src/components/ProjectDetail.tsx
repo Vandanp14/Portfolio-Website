@@ -1,22 +1,8 @@
-import { featuredProjects, type Project, type ProjectShot } from '../content/portfolio';
+import { featuredProjects, type Project } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
+import { withMarkers } from './Marker';
 import { PageRows } from './PageRows';
-import { Meta, PageTitle, Picture, SectionTitle, Shell, TextLink, Wide } from './primitives';
-
-function Shot({ shot, sizes, eager = false, lead = false }: { shot: ProjectShot; sizes: string; eager?: boolean; lead?: boolean }) {
-  return (
-    <figure className="min-w-0">
-      <Picture
-        image={shot.src}
-        eager={eager}
-        sizes={sizes}
-        alt={shot.alt}
-        className={`h-auto w-full rounded-[6px] border border-[var(--line)] ${lead ? 'vt-shot' : ''}`}
-      />
-      <figcaption className="t-meta mt-2 break-words">{shot.caption}</figcaption>
-    </figure>
-  );
-}
+import { ButtonLink, Picture, SectionTitle, TextLink } from './primitives';
 
 export function ProjectDetail({ project }: { project: Project }) {
   usePageMeta({ title: project.title, description: project.tagline, path: `/work/${project.id}` });
@@ -24,83 +10,115 @@ export function ProjectDetail({ project }: { project: Project }) {
   const wide = project.shots.filter((shot) => shot.kind === 'wide');
   const phones = project.shots.filter((shot) => shot.kind === 'phone');
   const [lead, ...moreWide] = wide;
+  // A project with only phone shots leads with its first one, so the morph still has a target.
+  const phoneLead = lead ? undefined : phones[0];
+  const stripPhones = phoneLead ? phones.slice(1) : phones;
   const next = featuredProjects[(featuredProjects.findIndex((item) => item.id === project.id) + 1) % featuredProjects.length];
 
   return (
-    <Shell className="py-12 sm:py-16">
-      <TextLink to="/work" className="t-meta">
-        ← Work
-      </TextLink>
-      <div className="mt-6">
-        <PageTitle>{project.title}</PageTitle>
-        <Meta className="mt-2 break-words">
+    <div className="pd">
+      <div className="pd-col pd-top">
+        <TextLink to="/work" className="pd-back">
+          ← Work
+        </TextLink>
+        <h1 className="t-section text-[var(--text)]">{project.title}</h1>
+        <p className="pd-meta">
           <span className="tabular-nums">{project.year}</span> · {project.stack.join(', ')}
-        </Meta>
+        </p>
+        {(project.liveUrl || project.repoUrl || project.liveNote) && (
+          <div className="pd-links">
+            {project.liveUrl && (
+              <ButtonLink href={project.liveUrl} variant="secondary">
+                Live site<span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </ButtonLink>
+            )}
+            {project.repoUrl && (
+              <ButtonLink href={project.repoUrl} variant="secondary">
+                Source<span aria-hidden="true"> ↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </ButtonLink>
+            )}
+            {project.liveNote && <p className="pd-note">{project.liveNote}</p>}
+          </div>
+        )}
       </div>
-
-      <p className="mt-6 text-[18px] leading-[1.5] text-[var(--text)]">{project.tagline}</p>
-      <p className="mt-4 text-[var(--text-2)]">{project.summary}</p>
-
-      {(project.liveUrl || project.repoUrl || project.liveNote) && (
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {project.liveUrl && (
-            <TextLink href={project.liveUrl}>
-              Live site<span aria-hidden="true"> ↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </TextLink>
-          )}
-          {project.repoUrl && (
-            <TextLink href={project.repoUrl}>
-              Source<span aria-hidden="true"> ↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </TextLink>
-          )}
-          {project.liveNote && <Meta>{project.liveNote}</Meta>}
-        </div>
-      )}
 
       {lead && (
-        <Wide className="mt-10">
-          <Shot shot={lead} eager lead sizes="(min-width: 1000px) 960px, 100vw" />
-        </Wide>
+        <figure className="pd-wide pd-hero">
+          <Picture
+            image={lead.src}
+            eager
+            sizes="(min-width: 1320px) 1280px, 94vw"
+            alt={lead.alt}
+            className="shot vt-shot"
+          />
+          <figcaption>{lead.caption}</figcaption>
+        </figure>
       )}
 
-      <div className="mt-12">
-        <SectionTitle>How it works</SectionTitle>
-        <ul className="mt-4 list-disc space-y-3 pl-5 text-[var(--text-2)] marker:text-[var(--text-3)]">
+      {phoneLead && (
+        <figure className="pd-hero pd-hero-phone">
+          <Picture
+            image={phoneLead.src}
+            eager
+            sizes="(min-width: 821px) 320px, 72vw"
+            alt={phoneLead.alt}
+            className="shot shot-phone vt-shot"
+          />
+          <figcaption>{phoneLead.caption}</figcaption>
+        </figure>
+      )}
+
+      <div className="pd-col">
+        <p className="pd-summary">{project.summary}</p>
+      </div>
+
+      <section className="pd-col pd-sec" aria-labelledby="pd-build">
+        <SectionTitle id="pd-build">How it works</SectionTitle>
+        <ul className="pd-build">
           {project.build.map((item) => (
-            <li key={item} className="break-words">
-              {item}
-            </li>
+            <li key={item}>{withMarkers(item)}</li>
           ))}
         </ul>
-      </div>
+      </section>
 
-      {(moreWide.length > 0 || phones.length > 0) && (
-        <div className="mt-12">
-          <SectionTitle>Screenshots</SectionTitle>
-          <Wide className="mt-4 flex flex-col gap-8">
-            {moreWide.length > 0 && (
-              <div className="grid items-start gap-6 sm:grid-cols-2">
-                {moreWide.map((shot) => (
-                  <Shot key={shot.src.img.src} shot={shot} sizes="(min-width: 640px) 470px, 100vw" />
-                ))}
-              </div>
-            )}
-            {phones.length > 0 && (
-              <div className={`grid grid-cols-2 items-start gap-6 ${phones.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
-                {phones.map((shot) => (
-                  <Shot key={shot.src.img.src} shot={shot} sizes="(min-width: 640px) 300px, 50vw" />
-                ))}
-              </div>
-            )}
-          </Wide>
-        </div>
+      {moreWide.length > 0 && (
+        <section className="pd-sec" aria-label="More screenshots">
+          <div className="pd-wide pd-plates">
+            {moreWide.map((shot) => (
+              <figure key={shot.src.img.src}>
+                <Picture image={shot.src} sizes="(min-width: 1320px) 1280px, 94vw" alt={shot.alt} className="shot" />
+                <figcaption>{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       )}
 
-      <div className="mt-16">
-        <PageRows rows={[{ label: `Next: ${next.title}`, to: `/work/${next.id}` }]} />
+      {stripPhones.length > 0 && (
+        <section className="pd-sec" aria-label="Phone screenshots">
+          <div className="pstrip-scroll" tabIndex={0} role="region" aria-label={`${project.title} phone screenshots`}>
+            <ul className="pstrip-track">
+              {stripPhones.map((shot) => (
+                <li key={shot.src.img.src}>
+                  <Picture
+                    image={shot.src}
+                    sizes="(min-width: 821px) 300px, 72vw"
+                    alt={shot.alt}
+                    className="shot shot-phone"
+                  />
+                  <p>{shot.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <div className="pd-col pd-sec">
+        <PageRows rows={[{ label: `Next project: ${next.title}`, to: `/work/${next.id}` }]} />
       </div>
-    </Shell>
+    </div>
   );
 }

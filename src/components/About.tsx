@@ -1,61 +1,34 @@
-import { education, leadership, recognition, skillGroups } from '../content/portfolio';
-import { Meta, SectionTitle } from './primitives';
+import { education } from '../content/portfolio';
+import { SectionTitle, Wide } from './primitives';
+import { AboutBlock } from './home/AboutBlock';
+import { ToolPicker } from './home/ToolPicker';
+import { unusedSkills } from '../lib/toolUses';
 
+/** /about: the about block, school and coursework, then the tool picker. */
 export function About() {
   return (
-    <div className="flex flex-col gap-12">
-      <section aria-labelledby="about-education">
-        <SectionTitle id="about-education">Education</SectionTitle>
-        <p className="mt-3 text-[var(--text)]">
-          {education.degree}, {education.institution}
-        </p>
-        <Meta>
-          {education.location} · {education.graduation}
-        </Meta>
-        <p className="mt-3 text-[var(--text-2)]">Coursework: {education.courses.join(', ')}.</p>
+    <>
+      <AboutBlock heading={false} />
+
+      <section className="home-sec" aria-labelledby="about-education">
+        <div className="home-head">
+          <SectionTitle id="about-education">Education</SectionTitle>
+        </div>
+        <div className="rl">
+          <div className="ab-row">
+            <h3 className="ab-title">{education.institution}</h3>
+            <p className="ab-meta">
+              {education.degree} · {education.location} · {education.graduation}
+            </p>
+            <p className="ab-note">Coursework: {education.courses.join(', ')}.</p>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="about-tools">
-        <SectionTitle id="about-tools">Tools</SectionTitle>
-        <dl className="mt-3 flex flex-col gap-3">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <dt className="text-[var(--text)]">{group.title}</dt>
-              <dd className="text-[var(--text-2)]">{group.skills.join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section aria-labelledby="about-recognition">
-        <SectionTitle id="about-recognition">Recognition</SectionTitle>
-        <ul className="mt-3 flex flex-col gap-4">
-          {recognition.map((item) => (
-            <li key={item.title}>
-              <p className="text-[var(--text)]">{item.title}</p>
-              <Meta>
-                {item.org} · {item.year}
-              </Meta>
-              <p className="mt-1 text-[var(--text-2)]">{item.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="about-leadership">
-        <SectionTitle id="about-leadership">Leadership</SectionTitle>
-        <ul className="mt-3 flex flex-col gap-4">
-          {leadership.map((item) => (
-            <li key={item.role + item.org}>
-              <p className="text-[var(--text)]">
-                {item.role}, {item.org}
-              </p>
-              <Meta>{item.period}</Meta>
-              <p className="mt-1 text-[var(--text-2)]">{item.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      <ToolPicker />
+      <Wide>
+        <p className="ab-also">Also: {unusedSkills().join(', ')}.</p>
+      </Wide>
+    </>
   );
 }

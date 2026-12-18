@@ -249,7 +249,7 @@ function SearchablePosts({ posts }: { posts: PostSummary[] }) {
               setQuery('');
               input.current?.focus();
             }}
-            className="absolute inset-y-0 right-0 inline-flex min-h-[44px] items-center px-3 text-[14px] text-[var(--text-2)] hover:text-[var(--text)]"
+            className="absolute inset-y-0 right-0 inline-flex min-h-[44px] items-center px-3 text-[16px] text-[var(--text-2)] hover:text-[var(--text)]"
           >
             Clear
           </button>
@@ -292,7 +292,7 @@ function PostRow({ post, preview }: { post: PostSummary; preview: PostPreview | 
   return (
     <Link to={`/blog/${post.id}`} className="block border-t border-[var(--line)] py-5 hover:bg-[var(--surface)]">
       <span className="flex items-baseline justify-between gap-4">
-        <span className="min-w-0 break-words text-[var(--text)]">{post.title}</span>
+        <span className="min-w-0 break-words text-[22px] font-[630] leading-[1.25] text-[var(--text)]">{post.title}</span>
         <time dateTime={post.date} className="t-meta shrink-0 tabular-nums">
           {formatDate(post.date)}
         </time>
@@ -380,7 +380,7 @@ function PostView({ id }: { id: string }) {
   return (
     <Shell className="py-12 sm:py-16">
       <article>
-        <Link to="/blog" className="text-link inline-flex min-h-[44px] items-center text-[14px] text-[var(--text-2)]">
+        <Link to="/blog" className="text-link inline-flex min-h-[44px] items-center text-[16px] text-[var(--text-2)]">
           All writing
         </Link>
 
@@ -424,7 +424,7 @@ function Neighbour({ post, label }: { post: { id: string; title: string }; label
   return (
     <Link to={`/blog/${post.id}`} className="block border-b border-[var(--line)] py-4 hover:bg-[var(--surface)]">
       <span className="t-meta block">{label}</span>
-      <span className="block break-words text-[var(--text)]">{post.title}</span>
+      <span className="block break-words text-[20px] font-[630] text-[var(--text)]">{post.title}</span>
     </Link>
   );
 }

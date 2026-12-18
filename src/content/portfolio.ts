@@ -421,7 +421,7 @@ export const education = {
   institution: 'State University of New York at Oswego',
   degree: 'B.S. Computer Science',
   location: 'Oswego, NY',
-  graduation: 'Expected December 2026',
+  graduation: 'Expected May 2027',
   courses: [
     'Data Structures and Algorithms',
     'Operating Systems',
@@ -435,6 +435,71 @@ export const education = {
     'Functional programming in Clojure and Scala',
   ],
 };
+
+const nowRole = experience[0];
+
+/** Fact table in the home opening. */
+export const facts: { key: string; value: string }[] = [
+  { key: 'Last role', value: `${nowRole.title}, ${nowRole.company} (${nowRole.period.replace(' – ', ' to ').replace(/^(\w+) (\d{4}) to /, '$1 to ')})` },
+  { key: 'Stack', value: 'Elixir, Python, TypeScript, React, PostgreSQL, AWS' },
+  { key: 'School', value: `${education.degree}, SUNY Oswego. ${education.graduation}` },
+  { key: 'Based in', value: profile.location },
+];
+
+/** The three lines that matter most, each unfolding into 3 facts and a shot. */
+export const resumeLines: {
+  id: string;
+  title: string;
+  detail: string;
+  aside: string;
+  facts: string[];
+  shot: ImagePicture;
+  alt: string;
+  to: string;
+}[] = [
+  {
+    id: 'fanatics',
+    title: 'Fanatics',
+    detail: nowRole.title,
+    aside: 'Jun – Aug 2026',
+    facts: [
+      'Built Product Builder’s first API: 5 read-only REST endpoints with generated OpenAPI docs.',
+      'One server-side SQL query recovered 36.5% of under-reported card data.',
+      'Shipped 3 features to production in 8 weeks.',
+    ],
+    shot: nowRole.photo!.src,
+    alt: nowRole.photo!.alt,
+    to: '/experience',
+  },
+  {
+    id: 'mfp-coach',
+    title: 'MFP Coach',
+    detail: 'Fitness app on React and FastAPI',
+    aside: '2026',
+    facts: [
+      'A FastAPI service with 44 routes and a 20-table schema.',
+      'Ingest normalizes 24 metrics and is idempotent, so re-running an import never double-counts a day.',
+      'Readiness, calorie targets and the weight forecast are plain code that runs before any model sees the data.',
+    ],
+    shot: mfpDesktop,
+    alt: 'MFP Coach desktop dashboard showing the day’s protein target and metric tiles',
+    to: '/work/mfp-coach',
+  },
+  {
+    id: 'oswego-dining',
+    title: 'Oswego Dining',
+    detail: 'Dining hall menus ranked by protein per calorie',
+    aside: '2026',
+    facts: [
+      'Scrapes all 3 SUNY Oswego dining halls through a durable job queue with a lease lock and checkpoints.',
+      'Gemini suggests plates, and each one is checked against real menu IDs before it shows.',
+      'It had 187 node:test tests when I last counted.',
+    ],
+    shot: diningMenu,
+    alt: 'Oswego Dining menu for a dining hall, grouped by station with calories and protein for each item',
+    to: '/work/oswego-dining',
+  },
+];
 
 export type SkillGroup = { title: string; skills: string[] };
 
@@ -504,3 +569,38 @@ export type SectionId = 'top' | (typeof navSections)[number]['id'];
 export function projectById(id: string): Project | undefined {
   return featuredProjects.find((project) => project.id === id);
 }
+
+/** The four Fanatics figures for the numbers band, each from a Fanatics highlight. */
+export const fanaticsNumbers: {
+  value: string;
+  countTo?: number;
+  suffix?: string;
+  title: string;
+  text: string;
+}[] = [
+  {
+    value: '36.5%',
+    countTo: 36.5,
+    suffix: '%',
+    title: 'One query matched three kinds of IDs',
+    text: 'I wrote a server-side SQL query that matches legacy ULIDs, newer UUIDs and roster entities. It recovered 36.5% of under-reported card data.',
+  },
+  {
+    value: '37 ms',
+    countTo: 37,
+    suffix: ' ms',
+    title: 'Fast before any tuning',
+    text: 'I tested on staging with 82,000+ records. The slowest query took 37 ms before any tuning.',
+  },
+  {
+    value: '3',
+    countTo: 3,
+    title: 'Shipped in 8 weeks',
+    text: 'I shipped 3 features to production in 8 weeks. My first PR merged within 2 weeks, and the work came to about 4,000 lines across two stacked PRs.',
+  },
+  {
+    value: '86/86',
+    title: 'Fail closed, tested hard',
+    text: 'I set up the API to fail closed, with feature flags, constant-time request verification, default-deny visibility and whitelisted JSON fields. All 86 tool tests passed across two full regression runs of about 2,900 tests.',
+  },
+];
