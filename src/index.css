@@ -817,7 +817,7 @@ html.vt .page-enter { animation: none; }
 .split-field input { width: 12em; max-width: 100%; padding: 10px 14px; font: inherit; font-size: 18px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .split-pills { display: flex; gap: 8px; }
 .split-pills button { min-width: 48px; min-height: 44px; padding: 0 16px; font: inherit; font-size: 18px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
-.split-pills button[aria-pressed='true'] { background: var(--mark); border-color: var(--mark); color: #111; }
+.split-pills button[aria-pressed='true'] { background: var(--mark); border-color: var(--mark); color: var(--text); }
 .split-result { margin-top: 32px; max-width: 520px; }
 .split-result ul { list-style: none; margin: 0; padding: 0; }
 .split-result li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 8px; border-bottom: 1px solid var(--line); font-size: 18px; color: var(--text); }
@@ -839,5 +839,5 @@ html.vt .page-enter { animation: none; }
 .pstrip-track p { margin: 12px 0 0; font-size: 16px; line-height: 1.4; color: var(--text-2); }
 @media (min-width: 821px) { .pstrip-track li { width: 300px; } }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pstrip-track { transform: translateX(calc(var(--p) * -12%)); }
+  .pstrip-track { padding-inline-start: 160px; transform: translateX(calc(var(--p) * -160px)); }
 }
