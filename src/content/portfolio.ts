@@ -440,7 +440,7 @@ const nowRole = experience[0];
 
 /** Fact table in the home opening. */
 export const facts: { key: string; value: string }[] = [
-  { key: 'Now', value: `${nowRole.title} at ${nowRole.company}, ${nowRole.period}` },
+  { key: 'Last role', value: `${nowRole.title}, ${nowRole.company} (${nowRole.period.replace(' – ', ' to ').replace(/^(\w+) (\d{4}) to /, '$1 to ')})` },
   { key: 'Stack', value: 'Elixir, Python, TypeScript, React, PostgreSQL, AWS' },
   { key: 'School', value: `${education.degree}, SUNY Oswego. ${education.graduation}` },
   { key: 'Based in', value: profile.location },

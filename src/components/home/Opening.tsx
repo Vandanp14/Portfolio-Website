@@ -23,7 +23,7 @@ export function Opening() {
       <div className="open-cols">
         <div className="open-copy">
           <p className="open-lede">
-            This summer I built Product Builder’s first API and an AI assistant at Fanatics. I’m
+            This past summer I built Product Builder’s first API and an AI assistant at Fanatics. I’m
             looking for SWE internships and new grad roles.
           </p>
           <div id="opening-actions" className="open-actions">
