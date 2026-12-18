@@ -235,7 +235,7 @@ body {
 .post-body hr { border: 0; height: 1px; background: var(--line); margin-block: 2em; }
 .post-body code {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-  font-size: 0.875em;
+  font-size: max(16px, 0.875em);
   background: var(--line);
   border-radius: var(--r-sm);
   padding: 0.1em 0.35em;
@@ -248,7 +248,7 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   padding: 1em;
-  font-size: 0.875em;
+  font-size: max(16px, 0.875em);
   line-height: 1.6;
 }
 .post-body pre code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; }
@@ -328,6 +328,7 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 .site-header.scrolled {
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -539,8 +540,7 @@ html.vt .page-enter { animation: none; }
 @media (min-width: 1024px) {
   .fn-grid, .fn-grid + .fn-stack { display: none; }
   .fn-pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-  .fn-left { position: sticky; top: 15vh; }
-  .fn-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; border-radius: 6px; margin-bottom: 32px; }
+  .fn-left { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
   .fn-slot { overflow: hidden; height: 1.15em; font-size: clamp(3rem, 7vw, 7rem); }
   .fn-slot .fn-num { animation: fn-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; line-height: 1.15; }
   .fn-step { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; opacity: 0.6; transition: opacity 300ms ease; }
@@ -565,6 +565,8 @@ html.vt .page-enter { animation: none; }
 .plate-media { overflow: hidden; border-radius: 6px; }
 .plate-media .shot { transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1); }
 .plate-link:hover .plate-media .shot, .plate-link:focus-visible .plate-media .shot { transform: scale(1.03); }
+.plate-media-phone { display: flex; justify-content: center; padding: clamp(20px, 4vw, 40px) 0; background: var(--surface); border: 1px solid var(--line); }
+.plate-media-phone .shot { width: min(260px, 62%); height: auto; }
 .plate-text { margin: 0; display: flex; align-items: center; min-height: 220px; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 22px; line-height: 1.35; color: var(--text); }
 .plate-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; }
 .plate-head h3 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 630; color: var(--text); }
@@ -720,6 +722,7 @@ html.vt .page-enter { animation: none; }
 .pg-w { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 .pg-head + .home-sec, .pg-head + .fp, .pg-head + .cb { margin-top: clamp(32px, 5vw, 64px); }
 .ab-lede-top { margin-top: 0; }
+.ab-also { margin-top: 32px; font-size: 18px; line-height: 1.5; color: var(--text-2); max-width: 34em; }
 
 /* /work index: rows by name; the text slides in on hover. */
 .wi { width: min(var(--wide), calc(100% - 2 * var(--gutter))); margin: clamp(28px, 4vw, 48px) auto 0; }
@@ -751,6 +754,7 @@ html.vt .page-enter { animation: none; }
 .pd-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 12px; margin-top: 24px; }
 .pd-note { font-size: 16px; line-height: 1.5; color: var(--text-2); }
 .pd-hero { margin-top: clamp(32px, 5vw, 56px); }
+.pd-hero-phone { width: min(320px, calc(100% - 2 * var(--gutter))); margin-inline: auto; }
 .pd figure figcaption { margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
 .pd-summary { margin-top: clamp(32px, 5vw, 56px); font-size: 22px; line-height: 1.5; }
 .pd-sec { margin-top: clamp(48px, 7vw, 96px); }

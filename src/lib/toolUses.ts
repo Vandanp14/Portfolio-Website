@@ -29,3 +29,9 @@ export function pickableSkills(): { group: string; skills: string[] }[] {
     .map((g) => ({ group: g.title, skills: g.skills.filter((s) => usesOf(s).length > 0) }))
     .filter((g) => g.skills.length > 0);
 }
+
+/** Skills from skillGroups that no project or role lists, so the picker cannot show them. */
+export function unusedSkills(): string[] {
+  const picked = new Set(pickableSkills().flatMap((g) => g.skills));
+  return skillGroups.flatMap((g) => g.skills).filter((s) => !picked.has(s));
+}

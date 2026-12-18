@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pickableSkills, usesOf } from './toolUses';
+import { pickableSkills, unusedSkills, usesOf } from './toolUses';
 
 describe('toolUses', () => {
   it('finds where a skill was used', () => {
@@ -19,5 +19,13 @@ describe('toolUses', () => {
       expect(g.skills.length).toBeGreaterThan(0);
       for (const s of g.skills) expect(usesOf(s).length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('unusedSkills', () => {
+  it('lists skills nothing uses, and none that usesOf finds', () => {
+    const list = unusedSkills();
+    expect(list).toContain('Go');
+    for (const s of list) expect(usesOf(s)).toEqual([]);
   });
 });

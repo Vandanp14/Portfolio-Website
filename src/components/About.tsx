@@ -1,7 +1,8 @@
 import { education } from '../content/portfolio';
-import { SectionTitle } from './primitives';
+import { SectionTitle, Wide } from './primitives';
 import { AboutBlock } from './home/AboutBlock';
 import { ToolPicker } from './home/ToolPicker';
+import { unusedSkills } from '../lib/toolUses';
 
 /** /about: the about block, school and coursework, then the tool picker. */
 export function About() {
@@ -25,6 +26,9 @@ export function About() {
       </section>
 
       <ToolPicker />
+      <Wide>
+        <p className="ab-also">Also: {unusedSkills().join(', ')}.</p>
+      </Wide>
     </>
   );
 }
