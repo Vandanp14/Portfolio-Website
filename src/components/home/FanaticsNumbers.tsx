@@ -57,7 +57,6 @@ export function FanaticsNumbers() {
   const steps = useRef<(HTMLElement | null)[]>([]);
 
   useEffect(() => {
-    if (!window.matchMedia('(min-width: 1024px)').matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
