@@ -436,6 +436,71 @@ export const education = {
   ],
 };
 
+const nowRole = experience[0];
+
+/** Fact table in the home opening. */
+export const facts: { key: string; value: string }[] = [
+  { key: 'Now', value: `${nowRole.title} at ${nowRole.company}, ${nowRole.period}` },
+  { key: 'Stack', value: 'Elixir, Python, TypeScript, React, PostgreSQL, AWS' },
+  { key: 'School', value: `${education.degree}, SUNY Oswego. ${education.graduation}` },
+  { key: 'Based in', value: profile.location },
+];
+
+/** The three lines that matter most, each unfolding into 3 facts and a shot. */
+export const resumeLines: {
+  id: string;
+  title: string;
+  detail: string;
+  aside: string;
+  facts: string[];
+  shot: ImagePicture;
+  alt: string;
+  to: string;
+}[] = [
+  {
+    id: 'fanatics',
+    title: 'Fanatics',
+    detail: nowRole.title,
+    aside: 'Jun – Aug 2026',
+    facts: [
+      'Built Product Builder’s first API: 5 read-only REST endpoints with generated OpenAPI docs.',
+      'One server-side SQL query recovered 36.5% of under-reported card data.',
+      'Shipped 3 features to production in 8 weeks.',
+    ],
+    shot: nowRole.photo!.src,
+    alt: nowRole.photo!.alt,
+    to: '/experience',
+  },
+  {
+    id: 'mfp-coach',
+    title: 'MFP Coach',
+    detail: 'Fitness app on React and FastAPI',
+    aside: '2026',
+    facts: [
+      'A FastAPI service with 44 routes and a 20-table schema.',
+      'Ingest normalizes 24 metrics and is idempotent, so re-running an import never double-counts a day.',
+      'Readiness, calorie targets and the weight forecast are plain code that runs before any model sees the data.',
+    ],
+    shot: mfpDesktop,
+    alt: 'MFP Coach desktop dashboard showing the day’s protein target and metric tiles',
+    to: '/work/mfp-coach',
+  },
+  {
+    id: 'oswego-dining',
+    title: 'Oswego Dining',
+    detail: 'Dining hall menus ranked by protein per calorie',
+    aside: '2026',
+    facts: [
+      'Scrapes all 3 SUNY Oswego dining halls through a durable job queue with a lease lock and checkpoints.',
+      'Gemini suggests plates, and each one is checked against real menu IDs before it shows.',
+      'It had 187 node:test tests when I last counted.',
+    ],
+    shot: diningMenu,
+    alt: 'Oswego Dining menu for a dining hall, grouped by station with calories and protein for each item',
+    to: '/work/oswego-dining',
+  },
+];
+
 export type SkillGroup = { title: string; skills: string[] };
 
 export const skillGroups: SkillGroup[] = [

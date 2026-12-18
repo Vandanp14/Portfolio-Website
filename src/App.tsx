@@ -135,8 +135,7 @@ export default function App() {
   return (
     <>
       <SkipLink href="#content" />
-      {/* The home page's opening carries its own page links. */}
-      {!isHome(path) && <Nav current={pageForPath(path)?.id ?? null} />}
+      <Nav current={pageForPath(path)?.id ?? null} />
       <main id="content" key={path} className="page-enter">
         <ErrorBoundary>
           <Page path={path} />
