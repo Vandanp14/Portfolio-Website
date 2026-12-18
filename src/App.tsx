@@ -7,6 +7,7 @@ import { Footer } from './components/Footer';
 import { Home } from './components/Home';
 import { Nav } from './components/Nav';
 import { NotFound } from './components/NotFound';
+import { PhoneBar } from './components/PhoneBar';
 import { ProjectDetail } from './components/ProjectDetail';
 import { SectionPage } from './components/SectionPage';
 import { Work } from './components/Work';
@@ -142,6 +143,7 @@ export default function App() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <PhoneBar path={path} />
     </>
   );
 }

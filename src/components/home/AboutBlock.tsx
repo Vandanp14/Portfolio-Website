@@ -1,0 +1,37 @@
+import { education, leadership, recognition } from '../../content/portfolio';
+import { Marker } from '../Marker';
+import { SectionTitle } from '../primitives';
+
+/** One paragraph on school, then leadership and recognition as rows. */
+export function AboutBlock() {
+  return (
+    <section className="home-sec" aria-labelledby="about-title">
+      <div className="home-head">
+        <SectionTitle id="about-title">About me</SectionTitle>
+        <p className="ab-lede">
+          I&rsquo;m finishing a {education.degree.replace('B.S. ', 'B.S. in ')} at SUNY Oswego, graduating in <Marker>May 2027</Marker>.
+        </p>
+      </div>
+      <div className="rl ab-rows">
+        {leadership.map((l) => (
+          <div key={l.role + l.org} className="ab-row">
+            <h3 className="ab-title">{l.role}</h3>
+            <p className="ab-meta">
+              {l.org} · {l.period}
+            </p>
+            <p className="ab-note">{l.note}</p>
+          </div>
+        ))}
+        {recognition.map((r) => (
+          <div key={r.title} className="ab-row">
+            <h3 className="ab-title">{r.title}</h3>
+            <p className="ab-meta">
+              {r.org} · {r.year}
+            </p>
+            <p className="ab-note">{r.note}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

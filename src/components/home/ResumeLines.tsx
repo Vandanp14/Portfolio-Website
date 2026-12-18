@@ -14,7 +14,11 @@ function withMarkers(text: string) {
 /** The three lines that matter most, closed except the first. */
 export function ResumeLines() {
   return (
-    <section className="rl" aria-label="The short version">
+    <section className="home-sec rl-sec" aria-labelledby="short-title">
+      <h2 id="short-title" className="rl-h t-section">
+        The short version
+      </h2>
+      <div className="rl">
       {resumeLines.map((line, index) => (
         <UnfoldLine
           key={line.id}
@@ -42,6 +46,7 @@ export function ResumeLines() {
           </div>
         </UnfoldLine>
       ))}
+      </div>
     </section>
   );
 }
