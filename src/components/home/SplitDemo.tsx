@@ -45,7 +45,7 @@ export function SplitDemo() {
             </div>
           </div>
         </div>
-        <div aria-live="polite" className="split-result">
+        <div className="split-result">
           {shares === null ? (
             <p className="split-empty">Type an amount above zero.</p>
           ) : (
@@ -63,7 +63,7 @@ export function SplitDemo() {
                 );
               })}
               <li className="split-total">
-                <span>Adds up to {money(shares.reduce((a, b) => a + b, 0))}</span>
+                <span aria-live="polite" aria-atomic="true">Adds up to {money(shares.reduce((a, b) => a + b, 0))}</span>
               </li>
             </ul>
           )}

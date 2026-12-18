@@ -2,7 +2,7 @@ import { featuredProjects, type Project } from '../content/portfolio';
 import { usePageMeta } from '../lib/seo';
 import { withMarkers } from './Marker';
 import { PageRows } from './PageRows';
-import { ButtonLink, PageTitle, Picture, SectionTitle, TextLink } from './primitives';
+import { ButtonLink, Picture, SectionTitle, TextLink } from './primitives';
 
 export function ProjectDetail({ project }: { project: Project }) {
   usePageMeta({ title: project.title, description: project.tagline, path: `/work/${project.id}` });
@@ -10,6 +10,9 @@ export function ProjectDetail({ project }: { project: Project }) {
   const wide = project.shots.filter((shot) => shot.kind === 'wide');
   const phones = project.shots.filter((shot) => shot.kind === 'phone');
   const [lead, ...moreWide] = wide;
+  // A project with only phone shots leads with its first one, so the morph still has a target.
+  const phoneLead = lead ? undefined : phones[0];
+  const stripPhones = phoneLead ? phones.slice(1) : phones;
   const next = featuredProjects[(featuredProjects.findIndex((item) => item.id === project.id) + 1) % featuredProjects.length];
 
   return (
@@ -18,7 +21,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <TextLink to="/work" className="pd-back">
           ← Work
         </TextLink>
-        <PageTitle>{project.title}</PageTitle>
+        <h1 className="t-section text-[var(--text)]">{project.title}</h1>
         <p className="pd-meta">
           <span className="tabular-nums">{project.year}</span> · {project.stack.join(', ')}
         </p>
@@ -54,6 +57,19 @@ export function ProjectDetail({ project }: { project: Project }) {
         </figure>
       )}
 
+      {phoneLead && (
+        <figure className="pd-hero pd-hero-phone">
+          <Picture
+            image={phoneLead.src}
+            eager
+            sizes="(min-width: 821px) 320px, 72vw"
+            alt={phoneLead.alt}
+            className="shot shot-phone vt-shot"
+          />
+          <figcaption>{phoneLead.caption}</figcaption>
+        </figure>
+      )}
+
       <div className="pd-col">
         <p className="pd-summary">{project.summary}</p>
       </div>
@@ -80,11 +96,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         </section>
       )}
 
-      {phones.length > 0 && (
+      {stripPhones.length > 0 && (
         <section className="pd-sec" aria-label="Phone screenshots">
           <div className="pstrip-scroll" tabIndex={0} role="region" aria-label={`${project.title} phone screenshots`}>
             <ul className="pstrip-track">
-              {phones.map((shot) => (
+              {stripPhones.map((shot) => (
                 <li key={shot.src.img.src}>
                   <Picture
                     image={shot.src}

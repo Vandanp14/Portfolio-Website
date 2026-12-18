@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { experience, fanaticsNumbers } from '../../content/portfolio';
 import { reducedMotion } from '../../lib/flip';
-import { Picture, SectionTitle } from '../primitives';
+import { SectionTitle } from '../primitives';
 
 const role = experience[0];
 const stack = role.stack.join(' · ');
@@ -78,9 +78,6 @@ export function FanaticsNumbers() {
 
         <div className="fn-pin">
           <div className="fn-left">
-            {role.photo && (
-              <Picture image={role.photo.src} sizes="(min-width: 1024px) 40vw, 100vw" alt="" className="fn-photo" />
-            )}
             <div className="fn-slot" aria-hidden="true">
               <p key={active} className="fn-num">
                 {fanaticsNumbers[active].value}

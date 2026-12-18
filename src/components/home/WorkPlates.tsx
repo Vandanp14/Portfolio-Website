@@ -11,13 +11,19 @@ export function WorkPlates({ projects }: { projects: Project[] }) {
         return (
           <li key={project.id} className={index === 0 ? 'plate plate-first' : 'plate'}>
             <Link to={`/work/${project.id}`} className="plate-link">
-              <div className="plate-media">
+              <div className={shot?.kind === 'phone' ? 'plate-media plate-media-phone' : 'plate-media'}>
                 {shot ? (
                   <Picture
                     image={shot.src}
-                    sizes={index === 0 ? '(min-width: 1320px) 1280px, 94vw' : '(min-width: 821px) 46vw, 94vw'}
+                    sizes={
+                      shot.kind === 'phone'
+                        ? '260px'
+                        : index === 0
+                          ? '(min-width: 1320px) 1280px, 94vw'
+                          : '(min-width: 821px) 46vw, 94vw'
+                    }
                     alt={shot.alt}
-                    className="shot"
+                    className={shot.kind === 'phone' ? 'shot shot-phone' : 'shot'}
                     data-shot={`/work/${project.id}`}
                     eager={index === 0}
                   />

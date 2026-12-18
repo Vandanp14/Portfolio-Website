@@ -25,7 +25,7 @@ export function Home() {
       <FanaticsNumbers />
       <section className="plates-section" aria-labelledby="plates-title">
         <Wide>
-          <SectionTitle id="plates-title">Work</SectionTitle>
+          <SectionTitle id="plates-title">Selected work</SectionTitle>
           <WorkPlates projects={featuredProjects} />
         </Wide>
       </section>

@@ -20,6 +20,7 @@ export function ExperienceLines({ heading = true }: { heading?: boolean }) {
             detail={role.title}
             aside={role.period}
             defaultOpen={index === 0}
+            level={heading ? 3 : 2}
           >
             <div className="xp-body">
               <p className="xp-summary">{role.summary}</p>

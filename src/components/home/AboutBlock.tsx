@@ -4,6 +4,7 @@ import { SectionTitle } from '../primitives';
 
 /** One paragraph on school, then leadership and recognition as rows. */
 export function AboutBlock({ heading = true }: { heading?: boolean }) {
+  const Title = heading ? 'h3' : 'h2';
   return (
     <section className="home-sec" {...(heading ? { 'aria-labelledby': 'about-title' } : { 'aria-label': 'About me' })}>
       <div className="home-head">
@@ -15,7 +16,7 @@ export function AboutBlock({ heading = true }: { heading?: boolean }) {
       <div className="rl ab-rows">
         {leadership.map((l) => (
           <div key={l.role + l.org} className="ab-row">
-            <h3 className="ab-title">{l.role}</h3>
+            <Title className="ab-title">{l.role}</Title>
             <p className="ab-meta">
               {l.org} · {l.period}
             </p>
@@ -24,7 +25,7 @@ export function AboutBlock({ heading = true }: { heading?: boolean }) {
         ))}
         {recognition.map((r) => (
           <div key={r.title} className="ab-row">
-            <h3 className="ab-title">{r.title}</h3>
+            <Title className="ab-title">{r.title}</Title>
             <p className="ab-meta">
               {r.org} · {r.year}
             </p>
