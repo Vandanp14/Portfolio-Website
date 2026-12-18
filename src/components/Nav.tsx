@@ -4,9 +4,9 @@ import { Link } from './Link';
 import { Shell } from './primitives';
 import { ThemeToggle } from './ThemeToggle';
 
-const nameClass = 'inline-flex min-h-[44px] items-center text-[15px] font-medium text-[var(--text)]';
+const nameClass = 'inline-flex min-h-[44px] items-center text-[17px] font-[560] text-[var(--text)]';
 const textButton =
-  'inline-flex min-h-[44px] items-center pl-3 text-[14px] text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text)]';
+  'inline-flex min-h-[44px] items-center pl-3 text-[16px] text-[var(--text-2)] transition-colors duration-150 hover:text-[var(--text)]';
 
 /**
  * From `sm` up: name, page links and theme toggle on one line.
@@ -56,7 +56,7 @@ export function Nav({ current }: { current: PageId | null }) {
 
   return (
     <header>
-      <Shell className="flex items-center justify-between gap-x-6">
+      <div className="flex items-center justify-between gap-x-6 px-[var(--side)] pt-2">
         <Link to="/" className={nameClass}>
           Vandan Patel
         </Link>
@@ -69,7 +69,7 @@ export function Nav({ current }: { current: PageId | null }) {
                   <Link
                     to={item.path}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-[44px] items-center text-[14px] transition-colors duration-150 hover:text-[var(--text)] ${
+                    className={`inline-flex min-h-[44px] items-center text-[16px] transition-colors duration-150 hover:text-[var(--text)] ${
                       active ? 'text-[var(--text)]' : 'text-[var(--text-2)]'
                     }`}
                   >
@@ -94,7 +94,7 @@ export function Nav({ current }: { current: PageId | null }) {
             Menu
           </button>
         </div>
-      </Shell>
+      </div>
 
       <dialog
         id="site-menu"
