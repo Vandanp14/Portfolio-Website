@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vandan Patel · Software Engineer (Design C, Juice)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F4F2; --surface:#FFFFFF; --ink:#111111; --ink2:#4A4A46; --muted:#66665F; --line:#E2E2DD;
+  --dark:#0B0B0B; --dark-line:rgba(255,255,255,.14); --dark-ink2:#B9B9B2;
+  --signal:#D9EC63; /* the one accent: lime, always paired with near-black text */
+  --f:'Inter',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --inset:clamp(20px,3.6vw,52px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --p:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font-size:17px;line-height:1.55;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+.wrap{padding-inline:var(--inset);max-width:1440px;margin-inline:auto}
+.label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rule{border-top:1px solid var(--line)}
+
+/* header: transparent, then frosted on scroll (Studio Okabe) */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--inset);transition:background-color .28s ease,border-color .28s ease;border-bottom:1px solid transparent}
+.hdr.on{background:rgba(244,244,242,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.mark{font:600 16px/1 var(--f);letter-spacing:-.02em}
+.nav{display:flex;align-items:center;gap:28px;font:500 14px/1 var(--f)}
+.nav a.t{color:var(--ink2);position:relative;padding:8px 0}
+.nav a.t::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a.t:hover::after{transform:scaleX(1)}
+
+/* buttons: pill, 44px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:9999px;font:500 14px/1 var(--f);border:1px solid transparent;transition:background-color .18s ease,transform .12s ease,color .18s ease;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.pri:hover{background:#2a2a28}
+.btn.sec{border-color:#C9C9C3;color:var(--ink);background:transparent}
+.btn.sec:hover{background:var(--surface)}
+.btn.sig{background:var(--signal);color:var(--dark)}
+.btn.sig:hover{background:#e6f58a}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:9999px;background:#EBEBE7;color:#3F3F3B;font:500 12px/1 var(--f)}
+.dark .chip{background:rgba(255,255,255,.08);color:var(--dark-ink2)}
+
+/* hero */
+.hero{padding-top:128px;padding-bottom:56px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);outline:1px solid #8a9a2a;display:inline-block;margin-right:8px;vertical-align:1px}
+h1{font:400 clamp(40px,6.6vw,100px)/.98 var(--f);letter-spacing:-.05em;max-width:19ch;}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .ln>span{display:block}
+h1 em{font-style:normal;color:var(--muted)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px;align-items:end}
+.lede{font:400 clamp(17px,1.5vw,21px)/1.5 var(--f);color:var(--ink2);max-width:34em}
+.lede b{color:var(--ink);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.facts{border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}
+.facts dt{font:500 12px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;color:var(--ink)}
+.facts{margin:0}
+
+/* full-bleed plate */
+.plate{position:relative;margin-top:8px}
+.plate .frame{overflow:hidden;height:min(62vw,720px);background:#d8d6cf}
+.plate img{width:100%;height:118%;object-fit:cover;object-position:50% 30%;transform:translate3d(0,calc(var(--p) * -6%),0);will-change:transform}
+.cap{display:flex;justify-content:space-between;gap:16px;padding:10px var(--inset) 0;font:400 13px/1.4 var(--f);color:var(--muted)}
+
+/* ticker driven by --p */
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;margin-top:72px}
+.ticker .row{display:inline-flex;gap:40px;font:400 clamp(28px,4vw,56px)/1 var(--f);letter-spacing:-.04em;color:var(--ink);transform:translate3d(calc(var(--p) * -42%),0,0);will-change:transform}
+.ticker .row i{font-style:normal;color:#B5B5AE}
+
+/* section scaffolding */
+section{padding-block:clamp(72px,10vw,136px)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;margin-bottom:48px}
+h2{font:400 clamp(30px,3.6vw,52px)/1.04 var(--f);letter-spacing:-.04em;max-width:20ch}
+
+/* Fanatics anchor card (dark, one float) */
+.anchor{background:var(--dark);color:#fff;border-radius:28px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.anchor .label{color:#9c9c95}
+.anchor h3{font:400 clamp(28px,3vw,44px)/1.05 var(--f);letter-spacing:-.04em;margin:18px 0 16px}
+.anchor p{color:var(--dark-ink2);font-size:16px;max-width:36em}
+.anchor ul{margin-top:22px;border-top:1px solid var(--dark-line)}
+.anchor li{padding:12px 0;border-bottom:1px solid var(--dark-line);font-size:15px;color:#E9E9E3;line-height:1.45}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--dark-line);border:1px solid var(--dark-line);border-radius:20px;overflow:hidden;align-self:start}
+.stat{background:var(--dark);padding:24px 22px 22px}
+.stat b{display:block;font:600 clamp(40px,4.4vw,64px)/1 var(--f);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--signal)}
+.stat b small{font:400 .38em/1 var(--f);letter-spacing:0;color:var(--dark-ink2);margin-left:4px}
+.stat>span{display:block;margin-top:10px;font-size:13px;line-height:1.4;color:var(--dark-ink2)}
+.anchor .chips{margin-top:22px}
+
+/* work plates */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 28px}
+.proj{display:block;grid-column:span 6}
+.proj.big{grid-column:span 12}
+.proj .ph{overflow:hidden;background:#E8E8E3;border-radius:14px;aspect-ratio:16/10;border:1px solid var(--line);position:relative}
+.proj.big .ph{aspect-ratio:21/9}
+.proj .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
+.proj:hover .ph img{transform:scale(1.03)}
+.proj .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:14px}
+.proj h3{font:500 22px/1.2 var(--f);letter-spacing:-.025em}
+.proj .yr{font:400 13px/1 var(--mono);color:var(--muted)}
+.proj p{margin-top:8px;color:var(--ink2);font-size:15px;line-height:1.5;max-width:44em}
+.proj .chips{margin-top:12px}
+.proj .go{display:inline-block;margin-top:12px;font:500 14px/1 var(--f);border-bottom:1px solid var(--ink);padding-bottom:3px}
+.proj .ph.text{display:grid;align-content:end;padding:22px;background:#E7DFD0;color:#2b261c}
+.proj .ph.text.b{background:#D9D4C7}
+.proj .ph.text span{font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.proj .ph.text strong{font:400 28px/1.05 var(--f);letter-spacing:-.04em;margin-top:8px;font-weight:400}
+.ph.phones{display:flex;gap:10px;justify-content:center;align-items:flex-start;padding:22px 22px 0;background:#E4E1D8}
+.ph.phones img{width:auto;height:112%;border-radius:12px 12px 0 0;border:1px solid rgba(0,0,0,.08);flex:0 0 auto;object-fit:contain;object-position:top;transform:none!important}
+.ph.phones img:nth-child(2){margin-top:26px}
+
+/* phone strip */
+.strip{overflow:hidden;padding-block:8px}
+.strip .track{display:flex;gap:16px;width:max-content;padding-inline:var(--inset);transform:translate3d(calc(var(--p) * -22%),0,0);will-change:transform}
+.strip figure{flex:0 0 auto;width:218px}
+.strip img{width:100%;aspect-ratio:758/1400;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);background:#E8E8E3}
+.strip figcaption{margin-top:8px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+
+/* experience ledger */
+.roles{border-top:1px solid var(--ink)}
+.role{border-bottom:1px solid var(--line)}
+.role summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1.4fr) 28px;gap:24px;align-items:baseline;padding:22px 0;min-height:64px}
+.role summary::-webkit-details-marker{display:none}
+.role .co{font:500 20px/1.2 var(--f);letter-spacing:-.025em}
+.role .ti{font-size:15px;color:var(--ink2)}
+.role .when{font:400 13px/1.3 var(--mono);color:var(--muted)}
+.role .sum{font-size:15px;color:var(--ink2);line-height:1.5}
+.role .pm{justify-self:end;width:28px;height:28px;border-radius:50%;border:1px solid #C9C9C3;position:relative;transition:transform .35s var(--ease),background-color .2s}
+.role .pm::before,.role .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.role .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--ease)}
+.role[open] .pm{background:var(--signal);border-color:var(--signal)}
+.role[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.role summary:hover .co{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.role .body{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:0 0 28px}
+.role .body ul{display:grid;gap:10px;max-width:56em}
+.role .body li{position:relative;padding-left:18px;font-size:15px;color:var(--ink2);line-height:1.5}
+.role .body li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--ink)}
+.role .body .chips{margin-top:16px}
+.role.hl .co::after{content:"Latest";margin-left:10px;padding:5px 9px;border-radius:9999px;background:var(--signal);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;vertical-align:3px}
+
+/* skills */
+.skills{border-top:1px solid var(--ink)}
+.skills .g{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.skills .g .chip{background:transparent;border:1px solid #D5D5CF}
+
+/* small list */
+.small{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.small li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.small b{font:500 16px/1.3 var(--f);letter-spacing:-.015em}
+.small span{font:400 13px/1.6 var(--mono);color:var(--muted)}
+.small p{grid-column:1/-1;font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* about */
+.about{display:grid;grid-template-columns:200px 1fr;gap:24px}
+.about .st{font:400 clamp(24px,2.6vw,36px)/1.2 var(--f);letter-spacing:-.03em;max-width:30em}
+.about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}
+.about .cols div{border-top:1px solid var(--ink);padding-top:14px}
+.about h3{font:500 15px/1.3 var(--f);margin-bottom:8px}
+.about .cols p{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.about .cols p+p{margin-top:10px}
+
+/* contact */
+.contact{background:var(--dark);color:#fff;border-radius:28px 28px 0 0;padding-block:clamp(72px,9vw,120px) 0;margin-top:0}
+.contact .label{color:#9c9c95}
+.contact h2{color:#fff;max-width:14ch;font-size:clamp(36px,5.4vw,80px);line-height:1;margin-top:20px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:48px}
+.contact p.l{color:var(--dark-ink2);max-width:30em}
+.links{margin-top:24px;border-top:1px solid var(--dark-line)}
+.links a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--dark-line);font-size:16px}
+.links a span{color:var(--dark-ink2);font:400 13px/1.6 var(--mono)}
+.links a:hover{color:var(--signal)}
+form{display:grid;gap:12px}
+form label{display:grid;gap:6px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a8a8a1}
+input,textarea{font:400 16px/1.4 var(--f);color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--dark-line);border-radius:12px;padding:13px 14px;min-height:48px;width:100%}
+input::placeholder,textarea::placeholder{color:#8d8d86}
+input:focus,textarea:focus{outline:2px solid var(--signal);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.big-word{font:600 clamp(60px,15.6vw,240px)/.8 var(--f);letter-spacing:-.07em;color:#1b1b1a;margin-top:72px;white-space:nowrap;overflow:hidden;padding-bottom:.06em;user-select:none}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 28px;border-top:1px solid var(--dark-line);color:#9c9c95;font-size:13px}
+
+/* phone sticky action bar */
+.dock{display:none}
+
+/* reveals: hidden only when JS is on and motion is allowed (fail open) */
+.js-motion .rv{opacity:0;transform:translate3d(0,10px,0);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.js-motion .rv.in{opacity:1;transform:none}
+.js-motion .hero h1 .ln>span{transform:translate3d(0,105%,0);transition:transform 1s var(--ease)}
+.js-motion .hero.go h1 .ln>span{transform:none}
+.js-motion .hero.go h1 .ln:nth-child(2)>span{transition-delay:.09s}
+.js-motion .hero.go h1 .ln:nth-child(3)>span{transition-delay:.18s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .plate img,.ticker .row,.strip .track{transform:none!important}
+  .proj .ph img{transition:none}
+}
+
+@media (max-width:900px){
+  .nav a.t{display:none}
+  .hero{padding-top:104px}
+  .hero-row,.anchor,.cgrid{grid-template-columns:1fr}
+  .sec-head,.about,.skills .g,.role .body{grid-template-columns:1fr;gap:12px}
+  .sec-head{margin-bottom:32px}
+  .proj,.proj.big{grid-column:span 12}
+  .proj.big .ph{aspect-ratio:16/10}
+  .small{grid-template-columns:1fr}
+  .about .cols{grid-template-columns:1fr;gap:24px}
+  .role summary{grid-template-columns:1fr 28px;gap:6px 16px;padding:18px 0}
+  .role .co{grid-column:1}
+  .role .pm{grid-column:2;grid-row:1/4;align-self:start}
+  .role .sum{display:none}
+  .plate .frame{height:72vw}
+  .strip figure{width:168px}
+  .ticker{margin-top:48px}
+  .facts div{grid-template-columns:96px 1fr}
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:9999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .dock .btn{min-height:44px}
+  .contact{padding-bottom:84px}
+  .big-word{margin-top:48px}
+}
+</style>
+</head>
+<body>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
+
+<header class="hdr" id="hdr">
+  <a class="mark" href="#top">Vandan Patel</a>
+  <nav class="nav" aria-label="Main">
+    <a class="t" href="#work">Work</a><a class="t" href="#experience">Experience</a><a class="t" href="#about">About</a><a class="t" href="#contact">Contact</a>
+    <a class="btn pri" href="#resume" style="min-height:40px;padding:0 18px">Résumé</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- 1. HERO -->
+<div class="hero wrap" id="hero">
+  <div class="meta">
+    <span class="label"><i class="dot"></i>Open to SWE internships and new grad roles</span>
+    <span class="label">SUNY Oswego · B.S. Computer Science · May 2027</span>
+  </div>
+  <h1 aria-label="Software engineer. Fanatics intern. Graduating May 2027.">
+    <span class="ln"><span>Software engineer.</span></span>
+    <span class="ln"><span>Fanatics intern.</span></span>
+    <span class="ln"><span><em>Graduating May 2027.</em></span></span>
+  </h1>
+  <div class="hero-row">
+    <div>
+      <p class="lede">This summer I interned at <b>Fanatics</b> in New York. I built Product Builder’s first API and an AI assistant for it, in Elixir. I’m looking for <b>software engineering internships and new grad roles</b>.</p>
+      <div class="acts">
+        <a class="btn pri" href="#resume">Open résumé <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn sec" href="mailto:patelvandan024@gmail.com">Email me</a>
+        <a class="btn sec" href="https://www.linkedin.com/in/vpatel1410">LinkedIn</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Now</dt><dd>Software Engineering Intern, Fanatics (Jun to Aug 2026)</dd></div>
+      <div><dt>Stack</dt><dd>Elixir, Python, TypeScript, React, PostgreSQL, AWS</dd></div>
+      <div><dt>Education</dt><dd>State University of New York at Oswego, expected May 2027</dd></div>
+      <div><dt>Based in</dt><dd>Oswego, New York</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- 2. FANATICS PLATE -->
+<figure class="plate rv">
+  <div class="frame"><img id="plateImg" src="../../../src/assets/fanatics-banner.jpg" alt="Vandan Patel at the Fanatics office in New York, standing beside the Fanatics logo wall"></div>
+  <figcaption class="cap"><span>At the Fanatics office in New York</span><span>Jun to Aug 2026</span></figcaption>
+</figure>
+
+<!-- ticker -->
+<div class="ticker" aria-hidden="true"><div class="row"><span>Elixir</span><i>/</i><span>Phoenix</span><i>/</i><span>AWS Bedrock</span><i>/</i><span>MCP</span><i>/</i><span>PostgreSQL</span><i>/</i><span>Python</span><i>/</i><span>TypeScript</span><i>/</i><span>React</span><i>/</i><span>FastAPI</span><i>/</i><span>Next.js</span><i>/</i><span>Elixir</span></div></div>
+
+<!-- 3. FANATICS ANCHOR -->
+<section class="wrap" id="fanatics" style="padding-bottom:0">
+  <div class="sec-head rv"><span class="label">Latest role</span><h2>What I shipped at Fanatics in eight weeks.</h2></div>
+  <div class="anchor dark rv">
+    <div>
+      <span class="label">Software Engineering Intern · New York, NY</span>
+      <h3>Product Builder’s first API, and an AI assistant on top of it.</h3>
+      <p>Product Builder is the app Fanatics uses to configure trading-card products for manufacturing. I built its first API and an AI assistant that can answer questions about its data.</p>
+      <ul>
+        <li>An AI assistant that answers questions about trading-card specs in plain English from Slack, on an Elixir runtime on AWS Bedrock AgentCore.</li>
+        <li>5 read-only REST endpoints with generated OpenAPI 3.0 docs, so MCP tools can discover them automatically.</li>
+        <li>AWS Signature V4 signing written in plain Elixir, instead of adding a large SDK.</li>
+      </ul>
+      <div class="chips"><span class="chip">Elixir</span><span class="chip">Phoenix LiveView</span><span class="chip">PostgreSQL</span><span class="chip">RabbitMQ</span><span class="chip">AWS Bedrock</span><span class="chip">MCP</span></div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b><span data-n="36.5" data-d="1">36.5</span><small>%</small></b><span>of under-reported card data recovered by one server-side SQL query</span></div>
+      <div class="stat"><b><span data-n="37">37</span><small>ms</small></b><span>slowest query on 82,000+ staging records, before any tuning</span></div>
+      <div class="stat"><b><span data-n="3">3</span></b><span>features shipped to production in 8 weeks</span></div>
+      <div class="stat"><b><span data-n="86">86</span><small>/ 86</small></b><span>tool tests passing across two full regression runs of about 2,900 tests</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WORK -->
+<section class="wrap" id="work">
+  <div class="sec-head rv"><span class="label">Selected work</span><h2>Seven projects I built on my own, with the tests and the tradeoffs.</h2></div>
+  <div class="work">
+    <a class="proj big rv" href="#">
+      <div class="ph"><img src="../../../src/assets/projects/mfp-desktop.jpg" alt="MFP Coach desktop dashboard showing the day’s protein target and metric tiles"></div>
+      <div class="row"><h3>MFP Coach</h3><span class="yr">2026</span></div>
+      <p>A fitness app that pulls Apple Watch, nutrition and workout data into one place and gives me a plan for the day. FastAPI with 44 routes and 20 tables, idempotent ingest, and plain-code scoring before any model sees the data.</p>
+      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Gemini API</span><span class="chip">Docker</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph"><img src="../../../src/assets/projects/dining-picks.jpg" alt="Oswego Dining list of today’s items ranked by protein per calorie"></div>
+      <div class="row"><h3>Oswego Dining</h3><span class="yr">2026</span></div>
+      <p>Today’s SUNY Oswego dining hall menus, ranked by protein per calorie. A scraper job queue, a Vercel function in front of Apps Script, and 187 node:test tests.</p>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">Apps Script</span><span class="chip">Gemini API</span><span class="chip">Vercel</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph"><img src="../../../src/assets/projects/evenly-group.jpg" alt="Evenly group page for a Utah trip showing the balance owed to you and a Who owes whom list"></div>
+      <div class="row"><h3>Evenly</h3><span class="yr">2026</span></div>
+      <p>A shared-expense app I built for a Thanksgiving trip to Utah with friends. Money is integer cents, split by largest remainder, so shares always add up.</p>
+      <div class="chips"><span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Playwright</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph phones" style="aspect-ratio:16/10;overflow:hidden">
+        <img src="../../../src/assets/projects/ledger-1.jpg" alt="Transit Ledger home screen showing net position and summer runway">
+        <img src="../../../src/assets/projects/ledger-2.jpg" alt="Transit Ledger quick log screen with one-tap fare buttons">
+        <img src="../../../src/assets/projects/ledger-4.jpg" alt="Transit Ledger log sheet with a text box to parse an expense, a keypad and category buttons">
+      </div>
+      <div class="row"><h3>Transit Ledger</h3><span class="yr">2026</span></div>
+      <p>A personal finance app for a summer in New York. Eleven data models, spoken expenses parsed by Gemini into schema-checked batches, and 102 automated tests.</p>
+      <div class="chips"><span class="chip">Next.js 16</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Gemini API</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph"><img src="../../../src/assets/projects/mint-hub.jpg" alt="MINT game hub home page with the headline Play your way into the hobby and 2048: Card Edition featured"></div>
+      <div class="row"><h3>MINT Game Hub</h3><span class="yr">2026</span></div>
+      <p>Five daily browser games about trading cards, built for an intern team that had no developer. 122 unit tests on the shared algorithms.</p>
+      <div class="chips"><span class="chip">Next.js</span><span class="chip">Three.js</span><span class="chip">R3F</span><span class="chip">GSAP</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph"><img src="../../../src/assets/projects/centro-map.jpg" alt="Centro Oswego Live map showing a bus route and the position of a bus"></div>
+      <div class="row"><h3>Centro Oswego Live</h3><span class="yr">2025–2026</span></div>
+      <p>Live bus arrivals and a map for Centro’s Oswego routes. Seven Flask blueprints, a TTL cache, and 103 automated tests.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">React 18</span><span class="chip">Leaflet</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph text"><span>No screenshots · personal tool</span><strong>ATS Résumé Tailor</strong></div>
+      <div class="row"><h3>ATS Résumé Tailor</h3><span class="yr">2026</span></div>
+      <p>Tailors my résumé to a job description without letting the model make anything up. Validators reject any bullet that doesn’t cite a real fact. 383 pytest tests.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">LaTeX</span></div>
+    </a>
+    <a class="proj rv" href="#">
+      <div class="ph text b"><span>Runs locally · repo on GitHub</span><strong>HigherEdJobs Review</strong></div>
+      <div class="row"><h3>HigherEdJobs Review</h3><span class="yr">2026</span></div>
+      <p>Finds higher-ed IT jobs and flags what each posting says about visa sponsorship, with the exact sentence behind each label.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">SQLite</span><span class="chip">React</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- 5. PHONE STRIP -->
+<section style="padding-top:0">
+  <div class="wrap"><div class="sec-head rv" style="margin-bottom:28px"><span class="label">On a phone</span><h2>Every screen I captured, scrolling with the page.</h2></div></div>
+  <div class="strip" aria-label="Phone screenshots from my projects"><div class="track">
+    <figure><img src="../../../src/assets/projects/mfp-2.jpg" alt="MFP Coach mobile home screen with a protein target card"><figcaption>MFP Coach · home</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/mfp-3.jpg" alt="MFP Coach weight trend chart over ninety days"><figcaption>MFP Coach · 90-day trend</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/mfp-4.jpg" alt="MFP Coach weekly AI review"><figcaption>MFP Coach · weekly review</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/mfp-5.jpg" alt="MFP Coach quick log sheet"><figcaption>MFP Coach · quick log</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/ledger-3.jpg" alt="Transit Ledger transaction list with categorized entries"><figcaption>Transit Ledger · transactions</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/ledger-5.jpg" alt="Transit Ledger transaction list with AI-derived labels"><figcaption>Transit Ledger · AI labels</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/dining-phone-menu.jpg" alt="Oswego Dining menu on a phone, grouped by station"><figcaption>Oswego Dining · menu</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/dining-phone-item.jpg" alt="Oswego Dining item details on a phone"><figcaption>Oswego Dining · item</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/evenly-phone.jpg" alt="Evenly add-expense form on a phone"><figcaption>Evenly · add expense</figcaption></figure>
+    <figure><img src="../../../src/assets/projects/centro-phone.jpg" alt="Centro Oswego Live arrivals for a route on a phone"><figcaption>Centro · arrivals</figcaption></figure>
+  </div></div>
+</section>
+
+<!-- 6. EXPERIENCE -->
+<section class="wrap" id="experience" style="padding-top:clamp(32px,5vw,72px)">
+  <div class="sec-head rv"><span class="label">Experience</span><h2>Five roles, from help desk to Fanatics.</h2></div>
+  <div class="roles rv">
+    <details class="role hl" open>
+      <summary><span class="co">Fanatics</span><span class="ti">Software Engineering Intern<br><span class="when">Jun 2026 – Aug 2026 · New York, NY</span></span><span class="sum">Built Product Builder’s first API and an AI assistant that answers questions about its data.</span><span class="pm"></span></summary>
+      <div class="body"><span></span><div><ul>
+        <li>Wrote a server-side SQL query that matches legacy ULIDs, newer UUIDs and roster entities, which recovered 36.5% of under-reported card data.</li>
+        <li>Set up the API to fail closed, with feature flags, constant-time request verification and default-deny visibility.</li>
+        <li>Shipped 3 features to production in 8 weeks. My first PR merged within 2 weeks.</li>
+        <li>Wrote a 13-step MCP migration roadmap and a 4-chapter handoff for moving direct HTTP tool calls to Bedrock Gateway MCP targets.</li></ul>
+        <div class="chips"><span class="chip">Elixir</span><span class="chip">Phoenix LiveView</span><span class="chip">PostgreSQL</span><span class="chip">RabbitMQ</span><span class="chip">AWS Bedrock</span><span class="chip">MCP</span></div></div></div>
+    </details>
+    <details class="role">
+      <summary><span class="co">SUNY Oswego Facilities Services</span><span class="ti">Software Developer Intern<br><span class="when">Apr 2024 – Apr 2026 · Oswego, NY</span></span><span class="sum">Built operational software and dashboards for facilities staff and management.</span><span class="pm"></span></summary>
+      <div class="body"><span></span><div><ul>
+        <li>Built and maintained React and Tailwind dashboards that show real-time operational KPIs.</li>
+        <li>Replaced a manual reporting process with an interactive dashboard, which cut report-generation time.</li>
+        <li>Wrote IEEE-compliant requirements documentation and maintained Drupal 10 pages.</li></ul>
+        <div class="chips"><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">REST APIs</span><span class="chip">Drupal 10</span></div></div></div>
+    </details>
+    <details class="role">
+      <summary><span class="co">SUNY Oswego Institutional Research</span><span class="ti">Data Analyst Intern<br><span class="when">Aug 2025 – Dec 2025 · Oswego, NY</span></span><span class="sum">Built reporting and analysis workflows on student retention, GPA and course performance.</span><span class="pm"></span></summary>
+      <div class="body"><span></span><div><ul>
+        <li>Wrote Python and SQL pipelines that automated extraction, consolidation, cleaning and validation.</li>
+        <li>Designed SQL ETL workflows and optimized queries, which cut manual data-processing and reporting time by 40%.</li></ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">SPSS</span></div></div></div>
+    </details>
+    <details class="role">
+      <summary><span class="co">SUNY Oswego Major Projects Office</span><span class="ti">Project Analyst<br><span class="when">Nov 2023 – Apr 2024 · Oswego, NY</span></span><span class="sum">Planning, reporting and quality assurance for five project teams running at once.</span><span class="pm"></span></summary>
+      <div class="body"><span></span><div><ul>
+        <li>Set up Jira-based Gantt tracking for 40+ deliverables across five teams.</li>
+        <li>Improved QA workflows, which reduced data errors by 30%.</li></ul></div></div>
+    </details>
+    <details class="role">
+      <summary><span class="co">SUNY Oswego Help Desk</span><span class="ti">Help Desk Attendant<br><span class="when">Feb 2023 – May 2023 · Oswego, NY</span></span><span class="sum">Tier-1 and Tier-2 support for university hardware, software, accounts and the network.</span><span class="pm"></span></summary>
+      <div class="body"><span></span><div><ul>
+        <li>Resolved 100+ support issues and wrote internal troubleshooting guides that cut down repeat questions.</li></ul></div></div>
+    </details>
+  </div>
+</section>
+
+<!-- 7. SKILLS -->
+<section class="wrap" style="padding-top:0">
+  <div class="sec-head rv"><span class="label">Toolbox</span><h2>What I use, grouped by what it does.</h2></div>
+  <div class="skills rv">
+    <div class="g"><span class="label">Languages</span><div class="chips"><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">Elixir</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">SQL</span><span class="chip">Go</span><span class="chip">Scala</span><span class="chip">Clojure</span><span class="chip">Bash</span><span class="chip">JavaScript</span></div></div>
+    <div class="g"><span class="label">Backend</span><div class="chips"><span class="chip">REST APIs</span><span class="chip">Phoenix LiveView</span><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">RabbitMQ</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">CI/CD</span><span class="chip">Pydantic</span></div></div>
+    <div class="g"><span class="label">Front end</span><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js</span><span class="chip">Accessibility</span><span class="chip">PWA</span></div></div>
+    <div class="g"><span class="label">AI and data</span><div class="chips"><span class="chip">MCP</span><span class="chip">AWS Bedrock</span><span class="chip">Gemini API</span><span class="chip">OpenAI API</span><span class="chip">Prompt design</span><span class="chip">Tableau</span><span class="chip">ETL</span></div></div>
+    <div class="g"><span class="label">Systems and tooling</span><div class="chips"><span class="chip">POSIX APIs</span><span class="chip">TCP sockets</span><span class="chip">Multithreading</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Pytest</span><span class="chip">Vitest</span><span class="chip">Playwright</span><span class="chip">GitHub Actions</span></div></div>
+  </div>
+</section>
+
+<!-- 8. SMALLER PROJECTS -->
+<section class="wrap" style="padding-top:0">
+  <div class="sec-head rv"><span class="label">Smaller projects</span><h2>Class work and weekend builds.</h2></div>
+  <ul class="small rv">
+    <li><b>RA Tools</b><span>2026</span><p>Resident email and check-in logging for RAs, with a hand-built MIME layer over the Gmail API.</p></li>
+    <li><b>TA Grading Automation</b><span>2025</span><p>Grades student submissions with regex parsing, builds an HTML report for each and emails them out.</p></li>
+    <li><b>Multi-Threaded HTTP Server</b><span>2025</span><p>An HTTP server written from scratch in C++17 on POSIX sockets, with a four-thread worker pool.</p></li>
+    <li><b>Job-Listing Aggregator</b><span>2024</span><p>Collects job listings with headless Selenium and BeautifulSoup.</p></li>
+    <li><b>Event RSVP Tracker</b><span>2025</span><p>A React front end over Google Apps Script and the Sheets API for tracking event RSVPs.</p></li>
+    <li><b>Generative AI Collaboration Agent</b><span>2024</span><p>Built in 24 hours at LakerHacks, top 10 of 30 teams. Gemini turns a team’s notes into project milestones.</p></li>
+    <li><b>Propositional Logic Inference Engine</b><span>2025</span><p>A forward-chaining logic reasoner in Clojure.</p></li>
+    <li><b>Pattern Matcher Compiler</b><span>2025</span><p>A recursive-descent parser in Scala that compiles regex syntax into an AST.</p></li>
+    <li><b>Turing Machine Simulator</b><span>2025</span><p>A Turing machine emulator in C, with a linked list for the tape and a live view of the head.</p></li>
+    <li><b>Light-Up Puzzle Solver</b><span>2025</span><p>A Light Up puzzle solver written in Answer Set Programming with Clingo.</p></li>
+  </ul>
+</section>
+
+<!-- 9. ABOUT -->
+<section class="wrap" id="about" style="padding-top:0">
+  <div class="about rv">
+    <span class="label">About</span>
+    <div>
+      <p class="st">I’m a computer science student at SUNY Oswego, graduating in May 2027. I like backend systems, APIs and the plain code that checks what a model returns.</p>
+      <div class="cols">
+        <div><h3>Education</h3><p>State University of New York at Oswego<br>B.S. Computer Science, expected May 2027</p><p>Data Structures and Algorithms, Operating Systems, Systems Programming, Software Engineering, Networking, Database Systems, Artificial Intelligence, Programming Languages.</p></div>
+        <div><h3>Recognition</h3><p>Residence Life Staff Member of the Year, SUNY Oswego Residence Life, 2024.</p><p>LakerHacks finalist, 2024. Top 10 of 30 teams with a Gemini project-planning agent built in 24 hours.</p></div>
+        <div><h3>Leadership</h3><p>Resident Assistant, SUNY Oswego Residence Life, Jan 2024 to present. I mentor 32 residents and ran six community events with average attendance above 70%.</p><p>Member, National Society of Black Engineers.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CONTACT -->
+<section class="contact dark" id="contact">
+  <div class="wrap">
+    <span class="label">Contact</span>
+    <h2>Hiring for an internship or new grad role?</h2>
+    <div class="cgrid">
+      <div>
+        <p class="l">Email me, open my résumé, or send a note here. I read everything.</p>
+        <div class="acts"><a class="btn sig" href="#resume" id="resume">Open résumé <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        <div class="links">
+          <a href="mailto:patelvandan024@gmail.com">Email <span>patelvandan024@gmail.com</span></a>
+          <a href="https://www.linkedin.com/in/vpatel1410">LinkedIn <span>in/vpatel1410</span></a>
+          <a href="https://github.com/Vandanp14">GitHub <span>Vandanp14</span></a>
+        </div>
+      </div>
+      <form onsubmit="return false">
+        <label>Name<input type="text" placeholder="Your name" autocomplete="name"></label>
+        <label>Email<input type="email" placeholder="you@company.com" autocomplete="email"></label>
+        <label>Message<textarea placeholder="Role, team, anything useful"></textarea></label>
+        <button class="btn sig" type="submit" style="justify-self:start">Send message</button>
+      </form>
+    </div>
+    <div class="big-word" aria-hidden="true">Vandan Patel</div>
+    <div class="foot"><span>© 2026 Vandan Patel · Oswego, New York</span><span>Design C mock</span></div>
+  </div>
+</section>
+</main>
+
+<div class="dock" aria-label="Quick actions"><a class="btn pri" href="#resume">Résumé</a><a class="btn sec" href="mailto:patelvandan024@gmail.com">Email</a></div>
+
+<script>
+(function(){
+  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr=document.getElementById('hdr');
+  // one scroll variable --p (0..1 over the page) drives plate parallax, ticker and strip
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var y=scrollY, h=root.scrollHeight-innerHeight;
+    hdr.classList.toggle('on',y>24);
+    if(!reduce){root.style.setProperty('--p',(h>0?y/h:0).toFixed(4));}
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+  frame();
+  // hero line reveal
+  var hero=document.getElementById('hero');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hero.classList.add('go')})});
+  // reveals (fail open: only hidden under .js-motion)
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  }else{els.forEach(function(el){el.classList.add('in')})}
+  // count-up on the Fanatics numbers, final value always in the markup
+  var stats=document.getElementById('stats');
+  if(!reduce && 'IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return; so.disconnect();
+      stats.querySelectorAll('[data-n]').forEach(function(s){
+        var to=parseFloat(s.dataset.n), d=+s.dataset.d||0, t0=performance.now(), dur=1100;
+        (function tick(t){var k=Math.min(1,(t-t0)/dur), v=to*(1-Math.pow(1-k,4)); s.textContent=v.toFixed(d); if(k<1)requestAnimationFrame(tick); else s.textContent=to.toFixed(d)})(t0);
+      });
+    })},{threshold:.4});
+    so.observe(stats);
+  }
+})();
+</script>
+</body>
+</html>

@@ -421,7 +421,7 @@ export const education = {
   institution: 'State University of New York at Oswego',
   degree: 'B.S. Computer Science',
   location: 'Oswego, NY',
-  graduation: 'Expected December 2026',
+  graduation: 'Expected May 2027',
   courses: [
     'Data Structures and Algorithms',
     'Operating Systems',

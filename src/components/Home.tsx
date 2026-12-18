@@ -584,7 +584,7 @@ function Enquiry() {
         Get in touch
       </h2>
       <p className="context">
-        I graduate in December 2026. Email is the fastest way to reach me, and the contact form works too.
+        I graduate in May 2027. Email is the fastest way to reach me, and the contact form works too.
       </p>
       <div className="action">
         <a className="button-ink" href={`mailto:${profile.email}`}>
