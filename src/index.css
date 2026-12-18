@@ -325,7 +325,7 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 .proofs .context strong { font-weight: 560; color: var(--text); }
 
 .strip { grid-area: work; display: flex; align-items: flex-end; margin-bottom: 4.5rem; gap: clamp(0.5rem, 1.1vw, 1.25rem); }
-.strip > * { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.strip > * { position: relative; flex: 1 1 0; min-width: 0; }
 .strip > [aria-current='true'] { flex-grow: 4.2; }
 .strip button { display: block; width: 100%; cursor: pointer; }
 .strip img { width: 100%; height: auto; max-height: 56svh; object-fit: contain; object-position: center bottom; }
@@ -404,10 +404,8 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
 .s-crop .work { grid-area: work; }
 .s-crop .context { grid-area: context; }
 .s-crop .locator { grid-area: locator; align-self: end; }
-.crop { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; aspect-ratio: var(--crop-ratio); background: #0b0b0b; }
-.crop img { position: absolute; max-width: none; width: var(--crop-w); left: var(--crop-x); top: var(--crop-y); transition: width 500ms cubic-bezier(0.2, 0.7, 0.2, 1), left 500ms cubic-bezier(0.2, 0.7, 0.2, 1), top 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.crop[data-whole='true'] { aspect-ratio: 16 / 10; }
-.crop[data-whole='true'] img { width: 100%; left: 0; top: 0; }
+.crop { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #0b0b0b; }
+.crop img { position: absolute; max-width: none; }
 .locator-frame { position: relative; display: block; width: 100%; }
 .locator-frame .box { position: absolute; border: 2px solid var(--signal); border-radius: 2px; pointer-events: none; }
 .text-button { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--line-strong); }
@@ -480,3 +478,84 @@ html:has(.menu-dialog[open]) { overflow: hidden; }
   .s-tools { grid-template-areas: 'heading' 'context' 'action' 'work'; }
   .s-contact { grid-template-areas: 'heading' 'context' 'action'; }
 }
+
+/* ---------------------------------------------------------------------------
+   Layers on the home page: motion that explains a change, plus page aids.
+   Motion values from motion-craft: --ease-standard for moves and morphs,
+   --ease-out for arrivals, 120–450ms. Everything lands on its end state
+   under prefers-reduced-motion (the global rule above removes animations,
+   and the JS layers check the same query).
+--------------------------------------------------------------------------- */
+
+:root {
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The strip resizes with FLIP (src/lib/flip.ts). */
+.strip figcaption, .strip .label { animation: fade-in 200ms 120ms var(--ease-out) both; }
+
+.fade-in { animation: fade-in 180ms var(--ease-out) both; }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Page changes: one shared screenshot grows into the project page. */
+::view-transition-group(shot) { animation-duration: 420ms; animation-timing-function: var(--ease-standard); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 200ms; animation-timing-function: var(--ease-standard); }
+.vt-shot { view-transition-name: shot; }
+html.vt .page-enter { animation: none; }
+
+/* Crop zoom with transform only. */
+.crop { aspect-ratio: 16 / 10; }
+.crop img { left: 0; top: 0; width: 100%; transform-origin: 0 0; transform: var(--crop-zoom); transition: transform 450ms var(--ease-standard); }
+.crop[data-whole='true'] img { transform: none; }
+.locator-frame .box { transition: opacity 200ms var(--ease-out); }
+.locator-frame .box[data-hidden='true'] { opacity: 0; }
+
+/* Press feedback. */
+.flow button, .strip button, .button-ink { transition-property: transform, background-color, color, border-color, opacity; }
+.flow button:active:not(:disabled), .strip button:active, .button-ink:active { transform: scale(0.97); transition-duration: 100ms; }
+
+/* Tool chips carry how many places use them. */
+.tools .n { margin-left: 0.2rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.tools button[aria-pressed='true'] .n { color: inherit; opacity: 0.7; }
+
+/* Phone row controls. */
+.row-controls { display: flex; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; }
+.row-controls button, .viewer-controls button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); }
+.row-controls button:hover:not(:disabled), .viewer-controls button:hover:not(:disabled) { border-color: var(--text); }
+.row-controls button:disabled, .viewer-controls button:disabled { opacity: 0.4; cursor: default; }
+
+/* Full-size phone screenshot. */
+.viewer { max-width: min(92vw, 34rem); max-height: 96svh; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+.viewer::backdrop { background: rgb(0 0 0 / 0.6); }
+.viewer[open] { animation: fade-in 180ms var(--ease-out) both; }
+.viewer img { width: auto; max-height: calc(96svh - 9rem); margin-inline: auto; border-radius: 10px; }
+.viewer figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 0.9rem; }
+.viewer-controls { display: flex; gap: 0.5rem; }
+
+/* Scroll progress, CSS only where scroll timelines exist. */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; position: fixed; inset: 0 0 auto; z-index: 40; height: 2px; background: var(--text); transform-origin: 0 50%; transform: scaleX(0); animation: progress linear both; animation-timeline: scroll(root); }
+  @keyframes progress { to { transform: scaleX(1); } }
+}
+
+/* Section jump list, shown once the opening has scrolled away. */
+.jump { position: fixed; right: var(--side); bottom: 1.25rem; z-index: 40; transition: opacity 200ms var(--ease-out), visibility 200ms; }
+.jump[data-shown='false'] { opacity: 0; visibility: hidden; }
+.jump summary { display: inline-flex; min-height: 44px; align-items: center; padding: 0 1.1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); cursor: pointer; list-style: none; font-weight: 480; }
+.jump summary::-webkit-details-marker { display: none; }
+.jump ul { position: absolute; right: 0; bottom: calc(100% + 0.5rem); min-width: 13rem; padding: 0.4rem 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.jump a { display: flex; min-height: 40px; align-items: center; padding: 0 1rem; color: var(--text-2); }
+.jump a:hover { color: var(--text); background: var(--surface); }
+.flow h2[id], #home-title { scroll-margin-top: 1.5rem; }
+.flow h2[id]:focus { outline: none; }
+
+/* Detail pass: 44px targets for links in action rows, steadier figures. */
+.s-pair .action .text-link, .s-contact .action .text-link, .s-tools .action .text-link { display: inline-flex; min-height: 44px; align-items: center; }
+.strip figcaption, .phones .p { font-variant-numeric: tabular-nums; }
+
+/* Dark theme: light screenshots glare on the dark ground, so dim them a touch
+   and give them a faint inner edge. */
+:root[data-theme='dark'] .shot { filter: brightness(0.92); border-color: rgb(255 255 255 / 0.08); }

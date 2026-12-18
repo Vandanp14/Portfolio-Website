@@ -3,7 +3,7 @@ import { usePageMeta } from '../lib/seo';
 import { PageRows } from './PageRows';
 import { Meta, PageTitle, Picture, SectionTitle, Shell, TextLink, Wide } from './primitives';
 
-function Shot({ shot, sizes, eager = false }: { shot: ProjectShot; sizes: string; eager?: boolean }) {
+function Shot({ shot, sizes, eager = false, lead = false }: { shot: ProjectShot; sizes: string; eager?: boolean; lead?: boolean }) {
   return (
     <figure className="min-w-0">
       <Picture
@@ -11,7 +11,7 @@ function Shot({ shot, sizes, eager = false }: { shot: ProjectShot; sizes: string
         eager={eager}
         sizes={sizes}
         alt={shot.alt}
-        className="h-auto w-full rounded-[6px] border border-[var(--line)]"
+        className={`h-auto w-full rounded-[6px] border border-[var(--line)] ${lead ? 'vt-shot' : ''}`}
       />
       <figcaption className="t-meta mt-2 break-words">{shot.caption}</figcaption>
     </figure>
@@ -61,7 +61,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {lead && (
         <Wide className="mt-10">
-          <Shot shot={lead} eager sizes="(min-width: 1000px) 960px, 100vw" />
+          <Shot shot={lead} eager lead sizes="(min-width: 1000px) 960px, 100vw" />
         </Wide>
       )}
 
