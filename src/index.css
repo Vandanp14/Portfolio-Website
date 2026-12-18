@@ -531,8 +531,8 @@ html.vt .page-enter { animation: none; }
 
 /* Phone and tablet: 2x2 grid of numbers. */
 .fn-pin { display: none; }
-.fn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
-.fn-grid .fn-num { margin: 0; font-size: clamp(2.6rem, 11vw, 4.5rem); color: var(--mark); }
+.fn-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
+.fn-grid .fn-num { margin: 0; font-size: clamp(32px, 11vw, 72px); color: var(--mark); }
 .fn-grid p { margin: 12px 0 0; font-size: 17px; line-height: 1.4; color: var(--band-text); }
 .fn-grid + .fn-stack { margin-top: 40px; }
 
